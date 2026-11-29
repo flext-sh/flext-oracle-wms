@@ -14,17 +14,13 @@ from flext_oracle_wms._utilities import (
     FlextOracleWmsUtilitiesClient,
     FlextOracleWmsUtilitiesDiscovery,
     FlextOracleWmsUtilitiesFiltering,
+    FlextOracleWmsUtilitiesFilteringOperators,
     FlextOracleWmsUtilitiesHttpClient,
 )
 
 
 class FlextOracleWmsUtilities(
     FlextApiUtilities,
-    FlextOracleWmsUtilitiesAuth,
-    FlextOracleWmsUtilitiesClient,
-    FlextOracleWmsUtilitiesDiscovery,
-    FlextOracleWmsUtilitiesFiltering,
-    FlextOracleWmsUtilitiesHttpClient,
 ):
     """Oracle WMS utilities composing all domain-specific utility mixins via MRO."""
 
@@ -33,6 +29,7 @@ class FlextOracleWmsUtilities(
         FlextOracleWmsUtilitiesClient,
         FlextOracleWmsUtilitiesDiscovery,
         FlextOracleWmsUtilitiesFiltering,
+        FlextOracleWmsUtilitiesFilteringOperators,
         FlextOracleWmsUtilitiesHttpClient,
     ):
         """Oracle WMS utilities extending u via MRO composition."""
