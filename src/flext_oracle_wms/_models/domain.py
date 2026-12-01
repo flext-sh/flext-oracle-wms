@@ -75,20 +75,6 @@ class FlextOracleWmsModelsDomain(FlextOracleWmsModelsConfig):
                 raise ValueError(msg)
             return v
 
-    class ApiEndpoint(FlextOracleWmsModelsConfig.ApiEndpoint):
-        """Typed Oracle WMS API endpoint definition (config owner, specialized).
-
-        Extends the ``config_models`` owner so the domain part overrides it
-        covariantly (a valid subtype), and adds the domain
-        validation (non-empty identifiers); the catalog supplies every field.
-        """
-
-        name: Annotated[str, m.Field(min_length=1)]
-        method: Annotated[str, m.Field(min_length=1)]
-        path: Annotated[str, m.Field(min_length=1)]
-        version: Annotated[str, m.Field(min_length=1)]
-        category: Annotated[str, m.Field(min_length=1)]
-
     class AuthSettings(FlextApiModels.BaseModel):
         """Authentication configuration for Oracle WMS flows."""
 
