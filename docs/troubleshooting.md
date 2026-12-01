@@ -111,42 +111,18 @@ logger = u.fetch_logger(__name__)
 **Symptom**: MyPy reports missing attributes on exception classes
 
 ```python
-from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_oracle_wms import FlextOracleWmsError
 
 error = FlextOracleWmsError("message", field="username")
-tm.that(error.field, eq="username")  # MyPy error: attribute not found
 ```
 
 **Solution**: Exception classes now declare attributes explicitly:
 
 ```python
-from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_oracle_wms import FlextOracleWmsError
 
 # Exception classes have been updated with proper type annotations
 error = FlextOracleWmsError("message", field="username")
-tm.that(error.field, eq="username")  # Now works with MyPy
 ```
 
 #### Configuration type mismatches
