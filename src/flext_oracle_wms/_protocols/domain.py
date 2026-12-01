@@ -191,5 +191,113 @@ class FlextOracleWmsProtocolsDomain:
         bin_: str
         zone: str
 
+    @runtime_checkable
+    class Http(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def bad_request_threshold(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class Api(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def version_default(self) -> str:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def timeout_default(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def max_retries(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def retry_delay(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class Processing(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def default_batch_size(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def max_batch_size(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def default_page_size(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def max_schema_depth(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class Filtering(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def max_filter_conditions(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class Entities(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def max_entity_name_length(self) -> int:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class Auth(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def oauth2_token_endpoint(self) -> str:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def oauth2_scope_default(self) -> str:
+            """Structural member projected from the owning model."""
+            ...
+
+    @runtime_checkable
+    class Environments(FlextApiProtocols.BaseModel, Protocol):
+        """Structural data contract projected from the owning model."""
+
+        @property
+        def default(self) -> str:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def test(self) -> str:
+            """Structural member projected from the owning model."""
+            ...
+
+        @property
+        def production(self) -> str:
+            """Structural member projected from the owning model."""
+            ...
+
 
 __all__: list[str] = ["FlextOracleWmsProtocolsDomain"]
