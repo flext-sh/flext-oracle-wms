@@ -39,18 +39,14 @@ troubleshooting · 1.0.0 Current
 **Symptom**: Connection tests fail with network errors
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_oracle_wms import FlextOracleWmsClient, FlextOracleWmsModuleSettings
 
 # Expected behavior with current implementation
 settings = FlextOracleWmsModuleSettings.for_testing()
@@ -71,16 +67,13 @@ result = client.test_connection()  # Expected to fail
 **Symptom**: Cannot import flext_core components
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 ```
 
 **Cause**: `get_logger` doesn't exist in flext_core
@@ -88,18 +81,14 @@ from collections.abc import (
 **Solution**: Use correct flext_core imports:
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_core import u
 
 logger = u.fetch_logger(__name__)
 ```
@@ -111,42 +100,16 @@ logger = u.fetch_logger(__name__)
 **Symptom**: MyPy reports missing attributes on exception classes
 
 ```python
-from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
-from flext_oracle_wms import FlextOracleWmsError
 
 error = FlextOracleWmsError("message", field="username")
-tm.that(error.field, eq="username")  # MyPy error: attribute not found
 ```
 
 **Solution**: Exception classes now declare attributes explicitly:
 
 ```python
-from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
-from flext_oracle_wms import FlextOracleWmsError
 
 # Exception classes have been updated with proper type annotations
 error = FlextOracleWmsError("message", field="username")
-tm.that(error.field, eq="username")  # Now works with MyPy
 ```
 
 #### Configuration type mismatches
@@ -156,23 +119,18 @@ tm.that(error.field, eq="username")  # Now works with MyPy
 **Solution**: Use proper configuration types:
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_oracle_wms import FlextOracleWmsApiVersion, FlextOracleWmsModuleSettings
 
 settings = FlextOracleWmsModuleSettings(
     api_version=FlextOracleWmsApiVersion.V1,  # Use enum, not string
     oracle_wms_timeout=30,  # Use int, not float
-)
 ```
 
 ### FLEXT Compliance Issues
@@ -182,16 +140,13 @@ settings = FlextOracleWmsModuleSettings(
 **Symptom**: Code uses httpx directly instead of flext-api
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 ```
 
 **Solution**: This requires implementation work:
@@ -221,19 +176,14 @@ from collections.abc import (
 **Symptom**: Tests are designed to expect network failures
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_core import u
-from flext_oracle_wms import FlextOracleWmsClient, FlextOracleWmsModuleSettings
 
 logger = u.fetch_logger(__name__)
 
@@ -255,18 +205,14 @@ def test_real_connection() -> None:
 **Symptom**: Tests intentionally pass wrong types to test validation
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_oracle_wms import FlextOracleWmsUtilitiesFiltering
 
 filter_engine = FlextOracleWmsUtilitiesFiltering.Filter()
 filter_engine.filter_records("not_a_list", {})  # Intentionally wrong type
@@ -351,16 +297,13 @@ make check
 #### "ValidationError in configuration"
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
 # Pydantic validation error:
 # ValidationError: field required (type=value_error.missing)
@@ -371,18 +314,14 @@ from collections.abc import (
 #### "FlextOracleWmsConnectionError with retry_count"
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_oracle_wms import FlextOracleWmsConnectionError
 
 error = FlextOracleWmsConnectionError("failed", retry_count=3)
 tm.that(error.retry_count, eq=3)  # Now works after exception class updates
@@ -391,18 +330,14 @@ tm.that(error.retry_count, eq=3)  # Now works after exception class updates
 #### "Entity not found" errors
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-from flext_oracle_wms import FlextOracleWmsEntityNotFoundError
 
 error = FlextOracleWmsEntityNotFoundError("Entity missing", entity_name="test")
 tm.that(error.entity_name, eq="test")  # Properly handled
@@ -413,20 +348,15 @@ tm.that(error.entity_name, eq="test")  # Properly handled
 ### Enable Debug Logging
 
 ```python
-from __future__ import annotations
 
-from collections.abc import (
     Iterable,
     Iterator,
     Mapping,
     MutableMapping,
     MutableSequence,
     Sequence,
-)
 
-import logging
 
-from flext_core import u
 
 logging.basicConfig(level=logging.DEBUG)
 
