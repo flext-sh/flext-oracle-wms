@@ -125,7 +125,6 @@ from collections.abc import (
 from flext_oracle_wms import FlextOracleWmsError
 
 error = FlextOracleWmsError("message", field="username")
-tm.that(error.field, eq="username")  # MyPy error: attribute not found
 ```
 
 **Solution**: Exception classes now declare attributes explicitly:
@@ -146,7 +145,6 @@ from flext_oracle_wms import FlextOracleWmsError
 
 # Exception classes have been updated with proper type annotations
 error = FlextOracleWmsError("message", field="username")
-tm.that(error.field, eq="username")  # Now works with MyPy
 ```
 
 #### Configuration type mismatches
