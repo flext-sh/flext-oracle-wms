@@ -155,7 +155,7 @@ jobs:
       # project runtime. CI never runs `make upg`: it never re-resolves.
       # CI approval, one visible step per ci workflow row (setup -> check -> tests).
       - name: Install Mise (avoid network download)
-        uses: jdx/mise-action@v2
+        uses: jdx/mise-action@v4
         with:
           version: 2026.11.11
           install: false
