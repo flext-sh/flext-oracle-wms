@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class FlextOracleWmsModelsConfig:
@@ -81,11 +81,11 @@ class FlextOracleWmsModelsConfig:
 
         model_config = ConfigDict(frozen=True, extra="forbid")
 
-        name: str
-        method: str
-        path: str
-        version: str
-        category: str
+        name: str = Field(min_length=1)
+        method: str = Field(min_length=1)
+        path: str = Field(min_length=1)
+        version: str = Field(min_length=1)
+        category: str = Field(min_length=1)
         description: str
         since_version: str
 
