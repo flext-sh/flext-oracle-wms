@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """FLEXT WMS Models - Generic WMS Domain Model.
 
 domain-driven design with minimal declarations using composition.
