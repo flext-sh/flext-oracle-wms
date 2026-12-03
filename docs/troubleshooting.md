@@ -41,15 +41,6 @@ troubleshooting · 1.0.0 Current
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_oracle_wms import FlextOracleWmsClient, FlextOracleWmsModuleSettings
 
 # Expected behavior with current implementation
@@ -72,15 +63,6 @@ result = client.test_connection()  # Expected to fail
 
 ```python
 from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 ```
 
 **Cause**: `get_logger` doesn't exist in flext_core
@@ -89,15 +71,6 @@ from collections.abc import (
 
 ```python
 from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 
 from flext_core import u
 
@@ -113,14 +86,7 @@ logger = u.fetch_logger(__name__)
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
+from flext_tests import tm
 
 from flext_oracle_wms import FlextOracleWmsError
 
@@ -133,14 +99,7 @@ tm.that(error.field, eq="username")  # MyPy error: attribute not found
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
+from flext_tests import tm
 
 from flext_oracle_wms import FlextOracleWmsError
 
@@ -158,15 +117,6 @@ tm.that(error.field, eq="username")  # Now works with MyPy
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_oracle_wms import FlextOracleWmsApiVersion, FlextOracleWmsModuleSettings
 
 settings = FlextOracleWmsModuleSettings(
@@ -183,15 +133,6 @@ settings = FlextOracleWmsModuleSettings(
 
 ```python
 from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 ```
 
 **Solution**: This requires implementation work:
@@ -223,16 +164,8 @@ from collections.abc import (
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_core import u
+
 from flext_oracle_wms import FlextOracleWmsClient, FlextOracleWmsModuleSettings
 
 logger = u.fetch_logger(__name__)
@@ -256,15 +189,6 @@ def test_real_connection() -> None:
 
 ```python
 from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 
 from flext_oracle_wms import FlextOracleWmsUtilitiesFiltering
 
@@ -353,14 +277,6 @@ make check
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 
 # Pydantic validation error:
 # ValidationError: field required (type=value_error.missing)
@@ -373,14 +289,7 @@ from collections.abc import (
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
+from flext_tests import tm
 
 from flext_oracle_wms import FlextOracleWmsConnectionError
 
@@ -393,14 +302,7 @@ tm.that(error.retry_count, eq=3)  # Now works after exception class updates
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
+from flext_tests import tm
 
 from flext_oracle_wms import FlextOracleWmsEntityNotFoundError
 
@@ -414,15 +316,6 @@ tm.that(error.entity_name, eq="test")  # Properly handled
 
 ```python
 from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 
 import logging
 
