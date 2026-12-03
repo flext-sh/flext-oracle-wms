@@ -65,39 +65,14 @@ make check  # Run all quality gates
 ### Quality Gates
 
 ```bash
-# Complete validation pipeline
-make check # Validate quality gates
-make test  # Validate runtime behavior
-
-# Individual checks
-make lint       # Ruff linting
-make type-check # MyPy strict mode type checking
-make security   # Bandit + pip-audit security scan
-make test       # Test suite execution
-make format     # Code formatting
+make lints # Fast lint and type feedback between edits
+make check # The single gate: converges generation, fixes and formatting, then verifies
+make tests # Incremental Testmon test run
 ```
 
-### Testing
-
-```bash
-# Run test suite
-make test     # All tests
-pytest tests/ # Direct pytest execution
-
-# Test with coverage
-pytest --cov=src --cov-report=term-missing
-```
-
-### Type Safety
-
-```bash
-# MyPy strict mode (zero tolerance)
-make type-check
-mypy src/ # Direct mypy execution
-
-# PyRight for additional validation
-pyright
-```
+Ruff is the only linter and formatter and Pyrefly the only type checker; both run
+inside `make lints` and `make check`. Direct `pytest`, `ruff`, `pyrefly`, `mypy` or
+`pyright` runs are not evidence.
 
 ## Code Standards
 
@@ -107,16 +82,8 @@ Current compliance gaps requiring implementation:
 
 #### 1. HTTP Client Compliance (Critical)
 
-```python
-from __future__ import annotations
-
-# Current: Non-compliant httpx usage
-from flext_api import FlextApiClient  # ✅ REQUIRED
-
-# Required: flext-api integration
-
-client = FlextApiClient()
-```
+HTTP access goes through `FlextOracleWmsApi.create_flext_http_client`; no module
+under `src/` imports httpx directly.
 
 #### 2. Class Architecture Compliance (Critical)
 
@@ -226,11 +193,6 @@ def test_real_connection() -> None:
 
 ### Phase 1: FLEXT Compliance (Weeks 1-2)
 
-1. **Replace httpx with flext-api patterns**
-
-    - Migrate `http_client.py` and `wms_discovery.py`
-    - Update all HTTP client usage
-
 1. **Consolidate class architecture**
 
     - Reduce from 71 classes to unified classes per module
@@ -274,7 +236,7 @@ def test_real_connection() -> None:
 ```bash
 # Required before committing
 make check # All quality gates must pass
-make test # All tests must pass
+make tests # All tests must pass
 ```
 
 ### Review Checklist
@@ -293,10 +255,7 @@ Recommended VS Code settings:
 
 ```json
 {
-  "python.defaultInterpreterPath": ".venv/bin/python",
-  "python.linting.enabled": true,
-  "python.linting.mypyEnabled": true,
-  "python.formatting.provider": "black"
+  "python.defaultInterpreterPath": ".venv/bin/python"
 }
 ```
 
@@ -306,15 +265,14 @@ Recommended VS Code settings:
 # Development environment
 export FLEXT_DEBUG_MODE=c.ParserBooleanToken.TRUE
 export FLEXT_LOG_LEVEL="debug"
-export PYTHONPATH="src"
 ```
 
 ## Troubleshooting
 
 ### Common Issues
 
-1. **Import errors** - Ensure `PYTHONPATH=src` is set
-1. **Type errors** - Run `mypy src/` for detailed error messages
+1. **Import errors** - Run `make setup` from the workspace root to install the locked environment
+1. **Type errors** - Run `make check`; it reports Pyrefly findings with file and line
 1. **Test failures** - Check if using correct test configuration
 1. **FLEXT compliance** - Review class architecture and HTTP client usage
 
