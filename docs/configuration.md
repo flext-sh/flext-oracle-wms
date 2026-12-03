@@ -44,15 +44,6 @@ Current implementation provides test configuration with fake URLs:
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_oracle_wms import FlextOracleWmsSettings
 
 settings = FlextOracleWmsSettings.model_validate({
@@ -111,15 +102,6 @@ Configuration for Oracle WMS client (framework structure):
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 import os
 
 from flext_oracle_wms import FlextOracleWmsSettings
@@ -143,15 +125,6 @@ implementation:
 ```python
 from __future__ import annotations
 
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
-
 from flext_oracle_wms import c
 
 # Framework supports these methods (implementation required)
@@ -171,15 +144,6 @@ The framework includes Pydantic-based configuration validation:
 
 ```python
 from __future__ import annotations
-
-from collections.abc import (
-    Iterable,
-    Iterator,
-    Mapping,
-    MutableMapping,
-    MutableSequence,
-    Sequence,
-)
 
 import os
 

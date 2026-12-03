@@ -12,13 +12,10 @@ name: CI
 # workflow_call changes no direct-run behavior and declares the optional
 # cross-repo dependency-credential secret contract in workflow scope.
 "on":
-  workflow_dispatch:
-    inputs:
-      full_check:
-        description: Run the complete native check in addition to required CI.
-        required: false
-        type: boolean
-        default: false
+  # CI runs the declared ci-context rows only (setup -> primary check -> fast
+  # tests). The complete checker phase is the operator-reserved on-demand local
+  # form and is never a CI step (operator 2026-12-01).
+  workflow_dispatch: {}
   push:
     branches:
       - main
@@ -32,11 +29,6 @@ name: CI
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
     inputs:
-      full_check:
-        description: Run the complete native check in addition to required CI.
-        required: false
-        type: boolean
-        default: false
       ref:
         description: Exact candidate commit to validate instead of the caller event SHA.
         required: false
@@ -61,7 +53,7 @@ name: CI
 # group: a PR event delivered after its merge resolves github.ref to the base
 # branch and, keyed by ref alone, cancelled the post-merge run.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ inputs.ref || (github.event_name == 'pull_request' && github.event.pull_request.number) || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.comment.id || inputs.ref || (github.event_name == 'pull_request' && github.event.pull_request.number) || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -74,7 +66,7 @@ jobs:
     # ci_package_registry_read, whose gates resolve GitHub Packages.
     permissions:
       contents: read
-    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.draft == false }}
+    if: ${{ github.event_name != 'issue_comment' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -94,9 +86,11 @@ jobs:
           fetch-depth: 0
       - name: Pin flext-oracle-wms at the tested commit
         working-directory: .
+        env:
+          TESTED_REF: ${{ inputs.ref || github.sha }}
         run: |
           set -eu
-          git -C "flext-oracle-wms" fetch --no-tags origin "${{ inputs.ref || github.sha }}"
+          git -C "flext-oracle-wms" fetch --no-tags origin "${TESTED_REF}"
           git -C "flext-oracle-wms" checkout --detach FETCH_HEAD
       # Why: GitHub runners expose umask 002, so git checkout materializes
       # group-writable modes (0664) for tracked files. Canonical Mise
@@ -154,13 +148,6 @@ jobs:
       # publishes that environment through GITHUB_PATH, and prepares the
       # project runtime. CI never runs `make upg`: it never re-resolves.
       # CI approval, one visible step per ci workflow row (setup -> check -> tests).
-      - name: Install Mise (avoid network download)
-        uses: jdx/mise-action@v2
-        with:
-          version: 2026.11.11
-          install: false
-      - name: Link Mise to expected path
-        run: mkdir -p ~/.local/bin && ln -sf ~/.local/share/mise/bin/mise ~/.local/bin/mise
       - name: make setup (blocking)
         id: approval-setup
         run: CI=Y make setup
@@ -180,10 +167,6 @@ jobs:
         # (workflow requires) admits the step only after that verb is green.
         if: ${{ !cancelled() && steps.approval-setup.outcome == 'success' && steps.approval-check-primary.outcome == 'success' }}
         run: CI=Y make tests
-      - name: Complete check qualification
-        id: qualification-check
-        if: ${{ !cancelled() && inputs.full_check == true && steps.approval-setup.outcome == 'success' }}
-        run: CI=Y make check-full
       # Reports exist once any approval row after setup executed, whichever
       # row failed first (a failed tests row skips every later check row);
       # uploading after a setup failure would only add a second, misleading error.
@@ -254,3 +237,4 @@ jobs:
           key: ${{ steps.tool-cache.outputs.cache-primary-key }}
 
   # End SECTION: ci job
+
