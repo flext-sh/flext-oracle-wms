@@ -28,25 +28,16 @@ gaps.
 
 #### Missing FLEXT Dependencies
 
-- **flext-api** - currently uses httpx directly (violation)
 - **flext-auth** - custom authentication instead of ecosystem patterns
 - **flext-cli** - no CLI operations support
 - **flext-observability** - limited monitoring integration
 
 ### Integration Gaps Analysis
 
-#### HTTP Client Compliance (Critical)
+#### HTTP Client Compliance (Done)
 
-```python
-from __future__ import annotations
-
-# Current: Non-compliant httpx usage
-from flext_api import FlextApiClient
-
-# Required: flext-api integration
-
-client = FlextApiClient()
-```
+HTTP access goes through `FlextOracleWmsApi.create_flext_http_client`; no module
+under `src/` imports httpx directly.
 
 #### Class Architecture Compliance (Critical)
 
@@ -61,11 +52,6 @@ client = FlextApiClient()
 ### Required Implementation Work
 
 #### Phase 1: Core Compliance
-
-1. **HTTP Client Migration**
-
-    - Replace httpx usage in `http_client.py` and `wms_discovery.py`
-    - Implement flext-api client patterns
 
 1. **Class Consolidation**
 
