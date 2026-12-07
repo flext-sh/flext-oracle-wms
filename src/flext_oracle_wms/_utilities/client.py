@@ -35,10 +35,11 @@ class FlextOracleWmsUtilitiesClient:
             )
             default_headers = self._build_default_headers(self.settings)
             self._api_config = FlextApiSettings.model_validate({
-                "base_url": self.settings.OracleWms.base_url,
-                "timeout": int(self.settings.OracleWms.timeout),
-                "headers": default_headers,
-                "default_headers": default_headers,
+                "Api": {
+                    "base_url": self.settings.OracleWms.base_url,
+                    "timeout": int(self.settings.OracleWms.timeout),
+                    "default_headers": default_headers,
+                },
             })
             self._client: FlextApi | None = self._create_api_client()
             self._discovered_entities: Sequence[str] = []
