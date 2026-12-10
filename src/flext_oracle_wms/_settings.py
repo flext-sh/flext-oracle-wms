@@ -6,6 +6,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from flext_cli import FlextCliSettings, m
 
 
@@ -18,7 +20,7 @@ class FlextOracleWmsSettings(FlextCliSettings):
     redeclared here.
     """
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_ORACLE_WMS_",
         env_nested_delimiter="__",
         extra="ignore",
