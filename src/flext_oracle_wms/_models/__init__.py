@@ -15,12 +15,9 @@ if TYPE_CHECKING:
     from flext_oracle_wms._models.domain import FlextOracleWmsModelsDomain
 
 
-__all__: tuple[str, ...] = ("FlextOracleWmsModelsDomain",)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextOracleWmsModelsDomain": ".domain",
+}
+__all__ = ("FlextOracleWmsModelsDomain",)
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {"FlextOracleWmsModelsDomain": ".domain"},
-    public_exports=__all__,
-    deferred_members=("FlextOracleWmsModelsDomain",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

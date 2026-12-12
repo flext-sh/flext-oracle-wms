@@ -16,21 +16,10 @@ if TYPE_CHECKING:
     from flext_oracle_wms._protocols.domain import FlextOracleWmsProtocolsDomain
 
 
-__all__: tuple[str, ...] = (
-    "FlextOracleWmsProtocolsConfig",
-    "FlextOracleWmsProtocolsDomain",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextOracleWmsProtocolsConfig": ".config",
+    "FlextOracleWmsProtocolsDomain": ".domain",
+}
+__all__ = ("FlextOracleWmsProtocolsConfig", "FlextOracleWmsProtocolsDomain")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextOracleWmsProtocolsConfig": ".config",
-        "FlextOracleWmsProtocolsDomain": ".domain",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextOracleWmsProtocolsConfig",
-        "FlextOracleWmsProtocolsDomain",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
