@@ -132,7 +132,6 @@ install_lazy_exports(
         "x": "flext_api",
     },
     public_exports=__all__,
-    deferred_members=("FlextOracleWmsModelsConfig",),
 )
 
 if not TYPE_CHECKING:
