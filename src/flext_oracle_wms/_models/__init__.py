@@ -22,5 +22,4 @@ install_lazy_exports(
     globals(),
     {"FlextOracleWmsModelsDomain": ".domain"},
     public_exports=__all__,
-    deferred_members=("FlextOracleWmsModelsDomain",),
 )
