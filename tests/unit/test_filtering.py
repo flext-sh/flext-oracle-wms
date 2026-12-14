@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
+import flext_infra
 import pytest
 from flext_tests import e, tm
 from pydantic import ValidationError
@@ -98,7 +99,9 @@ class TestsFlextOracleWmsFiltering:
             max_conditions: int,
         ) -> None:
             """Test construction rejects invalid max conditions."""
-            with u.Tests.raises(e.BaseError, match="Invalid max_conditions"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                e.BaseError, match="Invalid max_conditions"
+            ):
                 Filter(max_conditions=max_conditions)
 
         @staticmethod
@@ -110,7 +113,9 @@ class TestsFlextOracleWmsFiltering:
             max_conditions: int,
         ) -> None:
             """Test create filter rejects invalid max conditions."""
-            with u.Tests.raises(e.BaseError, match="Invalid max_conditions"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                e.BaseError, match="Invalid max_conditions"
+            ):
                 Filter.create_filter(max_conditions=max_conditions)
 
         @staticmethod
@@ -136,7 +141,9 @@ class TestsFlextOracleWmsFiltering:
                 "field3": "v3",
                 "field4": "v4",
             }
-            with u.Tests.raises(FlextOracleWmsErrors.ValidationError):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                FlextOracleWmsErrors.ValidationError
+            ):
                 Filter(filters=filters, max_conditions=3)
 
     class TestsRecordFiltering(_Records):
@@ -472,7 +479,7 @@ class TestsFlextOracleWmsFiltering:
         def test_id_range_rejects_invalid_numeric_value() -> None:
             """Test id range rejects invalid numeric value."""
             records: list[t.OracleWms.FilterRecord] = [{"id": "invalid"}]
-            with u.Tests.raises(
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
                 ValidationError, match="Input should be a valid number"
             ):
                 Filter.filter_by_id_range(records, "id", min_id=1)

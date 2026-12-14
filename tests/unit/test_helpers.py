@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
 import pytest
 
 from flext_oracle_wms import FlextOracleWmsErrors
@@ -136,13 +137,15 @@ class TestsFlextOracleWmsHelpers:
         max_conditions: int,
     ) -> None:
         """Out-of-range condition limits fail loudly via the exception family."""
-        with u.Tests.raises(e.BaseError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(e.BaseError):
             u.OracleWms.Filter.create_filter(max_conditions=max_conditions)
 
     @staticmethod
     def test_constructor_rejects_filters_exceeding_condition_limit() -> None:
         """Building an engine with too many conditions raises a validation error."""
-        with u.Tests.raises(FlextOracleWmsErrors.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(
+            FlextOracleWmsErrors.ValidationError
+        ):
             u.OracleWms.Filter(
                 filters={
                     "id": m.OracleWms.FlextOracleWmsOperatorFilter(
