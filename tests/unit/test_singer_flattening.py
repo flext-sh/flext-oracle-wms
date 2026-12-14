@@ -11,6 +11,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
 import pytest
 
 from tests import c, m, tm, u
@@ -67,13 +68,13 @@ class TestsFlextOracleWmsSingerFlattening:
         endpoint: str,
     ) -> None:
         """Boundary violations reject construction with a ValidationError."""
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             m.OracleWms.Entity(name=name, endpoint=endpoint)
 
     @staticmethod
     def test_unknown_field_is_forbidden() -> None:
         """extra="forbid" rejects fields outside the public schema."""
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             m.OracleWms.Entity.model_validate({
                 "name": "inventory",
                 "endpoint": "/inventory",

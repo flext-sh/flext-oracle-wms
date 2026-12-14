@@ -8,26 +8,19 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from flext_api import u
 from flext_core import e, r
 
+from flext_oracle_wms import FlextOracleWmsErrors, c, m, p, t
 from flext_oracle_wms._utilities import (
     FlextOracleWmsUtilitiesFilteringOperators as Operators,
 )
-from flext_oracle_wms.constants import c
-from flext_oracle_wms.errors import FlextOracleWmsErrors
-from flext_oracle_wms.models import m
-from flext_oracle_wms.protocols import p
-from flext_oracle_wms.typings import t
 
 
 class FlextOracleWmsUtilitiesFiltering:
     """Filtering utilities for Oracle WMS -- u.OracleWms.Filtering.*."""
 
     class Filter:
-        """Filter engine: construction, matching and sorting over records."""
-
-        logger = u.fetch_logger(__name__)
+        """Filter engine: construction and matching over records."""
 
         def __init__(
             self,
@@ -133,33 +126,6 @@ class FlextOracleWmsUtilitiesFiltering:
                 record for record in records if self._matches(record, filters)
             ][:limit]
             return r[Sequence[t.OracleWms.FilterRecord]].ok(matched)
-
-        def sort_records(
-            self,
-            records: Sequence[t.OracleWms.FilterRecord],
-            sort_field: str,
-            *,
-            ascending: bool = True,
-        ) -> p.Result[Sequence[t.OracleWms.FilterRecord]]:
-            """Sort records by a dot-path field.
-
-            Returns:
-                The sorted records.
-
-            """
-            try:
-                missing = "" if ascending else "zzz"
-
-                def sort_key(record: t.OracleWms.FilterRecord) -> str:
-                    value = Operators.path(record, sort_field)
-                    return str(missing if value is None else value)
-
-                return r[Sequence[t.OracleWms.FilterRecord]].ok(
-                    sorted(records, key=sort_key, reverse=not ascending),
-                )
-            except Exception as exc:
-                self.logger.exception("Sort failed")
-                return r[Sequence[t.OracleWms.FilterRecord]].fail_op("Sort", exc)
 
         @staticmethod
         def _total(filters: Mapping[str, t.OracleWms.FilterEntry]) -> int:

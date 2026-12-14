@@ -6,6 +6,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 from flext_cli import FlextCliSettings, m
 from flext_core import FlextSettingsConfig
 
@@ -46,10 +48,23 @@ class FlextOracleWmsSettings(FlextCliSettings):
     )
 
 
-settings: FlextOracleWmsSettings = FlextOracleWmsSettings.fetch_global()
-"""Pre-instantiated project settings singleton.
+if TYPE_CHECKING:
+    settings: FlextOracleWmsSettings
 
-Exposed as ``from flext_oracle_wms import settings``.
-"""
+
+def __getattr__(name: str) -> FlextOracleWmsSettings:
+    """Resolve the settings singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "settings":
+        return FlextOracleWmsSettings.fetch_global()
+    raise AttributeError(name)
+
 
 __all__ = ["FlextOracleWmsSettings", "settings"]

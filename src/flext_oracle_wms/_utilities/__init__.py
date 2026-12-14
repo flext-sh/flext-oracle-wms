@@ -45,12 +45,4 @@ install_lazy_exports(
         "FlextOracleWmsUtilitiesHttpClient": ".http_client",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextOracleWmsUtilitiesAuth",
-        "FlextOracleWmsUtilitiesClient",
-        "FlextOracleWmsUtilitiesDiscovery",
-        "FlextOracleWmsUtilitiesFiltering",
-        "FlextOracleWmsUtilitiesFilteringOperators",
-        "FlextOracleWmsUtilitiesHttpClient",
-    ),
 )

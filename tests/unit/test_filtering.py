@@ -5,7 +5,6 @@ through its observable surface only:
 
 - construction / configuration validation (raised FlextExceptions family)
 - ``filter_records`` -> ``r[Sequence]`` (scalar, list, operator, nested, limits)
-- ``sort_records`` -> ``r[Sequence]`` (ordering, None handling, missing field)
 - ``filter_by_field`` / ``filter_by_id_range`` classmethod helpers
 
 No private attribute/method is touched: operator semantics, normalization,
@@ -20,6 +19,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
+import flext_infra
 import pytest
 from flext_tests import e, tm
 from pydantic import ValidationError
@@ -48,15 +48,6 @@ class TestsFlextOracleWmsFiltering:
                 {"id": 2, "name": "Company B", "status": "inactive", "score": 72.0},
                 {"id": 3, "name": "Company C", "status": "active", "score": 90.0},
                 {"id": 4, "name": "Company D", "status": "pending", "score": 65.5},
-            ]
-
-        @property
-        def unsorted_records(self) -> list[t.OracleWms.FilterRecord]:
-            """``unsorted_records``."""
-            return [
-                {"id": 3, "name": "Charlie", "score": 75.5},
-                {"id": 1, "name": "Alice", "score": 90.0},
-                {"id": 2, "name": "Bob", "score": 85.0},
             ]
 
         @staticmethod
@@ -98,7 +89,9 @@ class TestsFlextOracleWmsFiltering:
             max_conditions: int,
         ) -> None:
             """Test construction rejects invalid max conditions."""
-            with u.Tests.raises(e.BaseError, match="Invalid max_conditions"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                e.BaseError, match="Invalid max_conditions"
+            ):
                 Filter(max_conditions=max_conditions)
 
         @staticmethod
@@ -110,7 +103,9 @@ class TestsFlextOracleWmsFiltering:
             max_conditions: int,
         ) -> None:
             """Test create filter rejects invalid max conditions."""
-            with u.Tests.raises(e.BaseError, match="Invalid max_conditions"):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                e.BaseError, match="Invalid max_conditions"
+            ):
                 Filter.create_filter(max_conditions=max_conditions)
 
         @staticmethod
@@ -136,7 +131,9 @@ class TestsFlextOracleWmsFiltering:
                 "field3": "v3",
                 "field4": "v4",
             }
-            with u.Tests.raises(FlextOracleWmsErrors.ValidationError):
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
+                FlextOracleWmsErrors.ValidationError
+            ):
                 Filter(filters=filters, max_conditions=3)
 
     class TestsRecordFiltering(_Records):
@@ -472,82 +469,7 @@ class TestsFlextOracleWmsFiltering:
         def test_id_range_rejects_invalid_numeric_value() -> None:
             """Test id range rejects invalid numeric value."""
             records: list[t.OracleWms.FilterRecord] = [{"id": "invalid"}]
-            with u.Tests.raises(
+            with flext_infra.FlextInfraTestRunner.nodes.raises(
                 ValidationError, match="Input should be a valid number"
             ):
                 Filter.filter_by_id_range(records, "id", min_id=1)
-
-    class TestsSorting(_Records):
-        """``sort_records`` ordering, None handling and missing field."""
-
-        @pytest.mark.parametrize(
-            ("field", "ascending", "expected"),
-            [
-                ("name", True, ["Alice", "Bob", "Charlie"]),
-                ("name", False, ["Charlie", "Bob", "Alice"]),
-            ],
-        )
-        def test_sort_by_string_field(
-            self,
-            field: str,
-            *,
-            ascending: bool,
-            expected: list[str],
-        ) -> None:
-            """Test sort by string field."""
-            engine = Filter()
-            result = engine.sort_records(
-                self.unsorted_records,
-                field,
-                ascending=ascending,
-            )
-            tm.ok(result)
-            tm.that([record[field] for record in result.value], eq=expected)
-
-        @pytest.mark.parametrize(
-            ("field", "ascending", "expected"),
-            [("id", True, [1, 2, 3]), ("score", False, [90.0, 85.0, 75.5])],
-        )
-        def test_sort_by_numeric_field(
-            self,
-            field: str,
-            *,
-            ascending: bool,
-            expected: list[float],
-        ) -> None:
-            """Test sort by numeric field."""
-            engine = Filter()
-            result = engine.sort_records(
-                self.unsorted_records,
-                field,
-                ascending=ascending,
-            )
-            tm.ok(result)
-            tm.that([record[field] for record in result.value], eq=expected)
-
-        def test_sort_preserves_all_records_with_none_values(self) -> None:
-            """Test sort preserves all records with none values."""
-            records: list[t.OracleWms.FilterRecord] = [
-                {"id": 1, "name": "Alice", "score": None},
-                {"id": 2, "name": "Bob", "score": 85.0},
-                {"id": 3, "name": None, "score": 90.0},
-            ]
-            engine = Filter()
-            result = engine.sort_records(records, "name")
-            tm.ok(result)
-            tm.that(self._ids(result.value), eq={1, 2, 3})
-
-        def test_sort_by_missing_field_keeps_all_records(self) -> None:
-            """Test sort by missing field keeps all records."""
-            engine = Filter()
-            result = engine.sort_records(self.unsorted_records, "nonexistent")
-            tm.ok(result)
-            tm.that(self._ids(result.value), eq={1, 2, 3})
-
-        @staticmethod
-        def test_sort_empty_records_returns_empty_success() -> None:
-            """Test sort empty records returns empty success."""
-            engine = Filter()
-            result = engine.sort_records([], "any_field")
-            tm.ok(result)
-            tm.that(result.value, truth=False)

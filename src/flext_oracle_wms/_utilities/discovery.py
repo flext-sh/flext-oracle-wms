@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from flext_core import r
 
-from flext_oracle_wms.constants import c
-from flext_oracle_wms.protocols import p
+from flext_oracle_wms import c, p
 
 
 class FlextOracleWmsUtilitiesDiscovery:

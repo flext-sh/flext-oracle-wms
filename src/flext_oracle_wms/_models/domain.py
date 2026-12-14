@@ -11,9 +11,7 @@ from typing import Annotated, ClassVar
 
 from flext_api import FlextApiModels, m
 
-from flext_oracle_wms.config_models import FlextOracleWmsModelsConfig
-from flext_oracle_wms.constants import c
-from flext_oracle_wms.typings import t
+from flext_oracle_wms import FlextOracleWmsModelsConfig, c, t
 
 
 class FlextOracleWmsModelsDomain(FlextOracleWmsModelsConfig):

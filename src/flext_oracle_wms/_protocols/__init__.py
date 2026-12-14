@@ -29,8 +29,4 @@ install_lazy_exports(
         "FlextOracleWmsProtocolsDomain": ".domain",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextOracleWmsProtocolsConfig",
-        "FlextOracleWmsProtocolsDomain",
-    ),
 )

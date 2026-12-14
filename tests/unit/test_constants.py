@@ -15,9 +15,10 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
+import flext_infra
 import pytest
 
-from tests import c, config, tm, u
+from tests import c, config, tm
 
 _AuthMethod = c.OracleWms.OracleWMSAuthMethod
 _FilterOp = c.OracleWms.WmsFilterOperator
@@ -176,7 +177,7 @@ class TestsFlextOracleWmsConstantsUnit:
     def test_config_mappings_are_immutable(attr: str) -> None:
         """Published config mappings reject mutation (frozen contract)."""
         mapping = getattr(c.OracleWms, attr)
-        with u.Tests.raises(TypeError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(TypeError):
             mapping["__injected__"] = "x"
 
     @staticmethod
