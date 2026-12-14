@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import override
+from typing import TYPE_CHECKING, override
 
 from flext_oracle_wms import FlextOracleWmsSettings, c, m, p, r, s, u
 
@@ -111,8 +111,23 @@ class FlextOracleWmsApi(s[bool]):
         return result
 
 
-oracle_wms: FlextOracleWmsApi = FlextOracleWmsApi.fetch_global()
-"""Process-wide Oracle WMS API facade singleton resolved from the global container."""
+if TYPE_CHECKING:
+    oracle_wms: FlextOracleWmsApi
+
+
+def __getattr__(name: str) -> FlextOracleWmsApi:
+    """Resolve the oracle_wms singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "oracle_wms":
+        return FlextOracleWmsApi.fetch_global()
+    raise AttributeError(name)
 
 
 __all__: list[str] = ["FlextOracleWmsApi", "oracle_wms"]
