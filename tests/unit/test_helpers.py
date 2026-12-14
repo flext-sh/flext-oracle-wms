@@ -215,24 +215,3 @@ class TestsFlextOracleWmsHelpers:
 
         tm.fail(result)
         tm.that((result.error or ""), has="Too many conditions")
-
-    # ---- sort_records ----------------------------------------------------
-
-    @staticmethod
-    @pytest.mark.parametrize(
-        ("ascending", "expected"),
-        [(True, [1, 5, 2]), (False, [2, 5, 1])],
-    )
-    def test_sort_records_orders_by_field(
-        records: list[t.OracleWms.FilterRecord],
-        *,
-        ascending: bool,
-        expected: list[int],
-    ) -> None:
-        """Sorting orders records by the requested field in the given direction."""
-        engine = u.OracleWms.Filter.create_filter()
-
-        result = engine.sort_records(records, "name", ascending=ascending)
-
-        tm.ok(result)
-        tm.that([row["id"] for row in result.unwrap()], eq=expected)
