@@ -12,10 +12,7 @@ from typing import TYPE_CHECKING, Self
 from flext_api import FlextApi, FlextApiSettings, u
 from flext_core import r
 
-from flext_oracle_wms.constants import c
-from flext_oracle_wms.models import m
-from flext_oracle_wms.protocols import p
-from flext_oracle_wms.typings import t
+from flext_oracle_wms import c, m, p, t
 
 if TYPE_CHECKING:
     from types import TracebackType
@@ -26,8 +23,6 @@ class FlextOracleWmsUtilitiesHttpClient:
 
     class HttpClient:
         """Generic HTTP client using FLEXT delegation, railway-oriented."""
-
-        logger = u.fetch_logger(__name__)
 
         def __init__(
             self,
