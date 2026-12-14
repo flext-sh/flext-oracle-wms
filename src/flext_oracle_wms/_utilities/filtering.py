@@ -11,14 +11,10 @@ from collections.abc import Mapping, Sequence
 from flext_api import u
 from flext_core import e, r
 
+from flext_oracle_wms import FlextOracleWmsErrors, c, m, p, t
 from flext_oracle_wms._utilities import (
     FlextOracleWmsUtilitiesFilteringOperators as Operators,
 )
-from flext_oracle_wms.constants import c
-from flext_oracle_wms.errors import FlextOracleWmsErrors
-from flext_oracle_wms.models import m
-from flext_oracle_wms.protocols import p
-from flext_oracle_wms.typings import t
 
 
 class FlextOracleWmsUtilitiesFiltering:
@@ -26,8 +22,6 @@ class FlextOracleWmsUtilitiesFiltering:
 
     class Filter:
         """Filter engine: construction, matching and sorting over records."""
-
-        logger = u.fetch_logger(__name__)
 
         def __init__(
             self,
@@ -158,7 +152,7 @@ class FlextOracleWmsUtilitiesFiltering:
                     sorted(records, key=sort_key, reverse=not ascending),
                 )
             except Exception as exc:
-                self.logger.exception("Sort failed")
+                u.fetch_logger(__name__).exception("Sort failed")
                 return r[Sequence[t.OracleWms.FilterRecord]].fail_op("Sort", exc)
 
         @staticmethod
