@@ -11,7 +11,7 @@ from typing import Protocol, runtime_checkable
 
 from flext_api import FlextApiProtocols
 
-from flext_oracle_wms.typings import t
+from flext_oracle_wms import t
 
 
 class FlextOracleWmsProtocolsDomain:

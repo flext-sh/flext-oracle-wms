@@ -10,11 +10,7 @@ from collections.abc import Mapping, Sequence
 
 from flext_api import FlextApi, FlextApiSettings, p, r, t, u
 
-from flext_oracle_wms import p as wms_p
-from flext_oracle_wms._settings import FlextOracleWmsSettings
-from flext_oracle_wms._utilities.auth import FlextOracleWmsUtilitiesAuth
-from flext_oracle_wms.constants import c
-from flext_oracle_wms.models import m
+from flext_oracle_wms import FlextOracleWmsSettings, _utilities, c, m, p as wms_p
 
 
 class FlextOracleWmsUtilitiesClient:
@@ -59,7 +55,9 @@ class FlextOracleWmsUtilitiesClient:
                 The resulting ``p.Result[FlextOracleWmsUtilitiesClient.Client]``.
 
             """
-            validation_result = FlextOracleWmsUtilitiesAuth.validate_auth_settings(
+            validation_result = (
+                _utilities.FlextOracleWmsUtilitiesAuth
+            ).validate_auth_settings(
                 auth_settings,
             )
             if validation_result.failure:
@@ -109,7 +107,9 @@ class FlextOracleWmsUtilitiesClient:
                 username=wms.username or None,
                 password=wms.password or None,
             )
-            authenticator = FlextOracleWmsUtilitiesAuth.Authenticator(auth_settings)
+            authenticator = (_utilities.FlextOracleWmsUtilitiesAuth).Authenticator(
+                auth_settings
+            )
             auth_headers = authenticator.get_auth_headers()
             if auth_headers.failure:
                 error_message = auth_headers.error or "Invalid Oracle WMS credentials"
