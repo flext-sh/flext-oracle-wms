@@ -71,8 +71,8 @@ make tests # Incremental Testmon test run
 ```
 
 Ruff is the only linter and formatter and Pyrefly the only type checker; both run
-inside `make lints` and `make check`. Direct `pytest`, `ruff`, `pyrefly`, `mypy` or
-`pyright` runs are not evidence.
+inside `make lints` and `make check`. Direct `pytest`, `ruff` or `pyrefly` runs are
+not evidence.
 
 ## Code Standards
 
