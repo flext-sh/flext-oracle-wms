@@ -145,8 +145,8 @@ pytest -m slow
 ### Basic Test Execution
 
 ```bash
-# Run all tests with coverage
-make test
+# Run the incremental Testmon selection
+make tests
 
 # Run specific test categories
 pytest -m unit -v           # Unit tests only
@@ -185,13 +185,11 @@ pytest -n auto
 ```bash
 # Complete validation
 make check
-make test
+make tests
 
-# Test-specific quality gates
-make test-unit        # Unit tests with coverage
-make test-integration # Integration tests
-make test-performance # Performance benchmarks
-make coverage-html    # Generate HTML coverage report
+# Test-specific selections
+make tests TESTS=tests/unit        # Unit tests
+make tests TESTS=tests/integration # Integration tests
 ```
 
 ## 🔧 **Test Configuration**
@@ -235,11 +233,8 @@ export ORACLE_WMS_FIXTURES_DIR="tests/fixtures"
 ### Coverage Reporting
 
 ```bash
-# Generate detailed coverage report
-make coverage
-
-# Generate HTML coverage report
-make coverage-html
+# Run the suite with the configured coverage
+make tests
 
 # View coverage summary
 pytest --cov=src/flext_oracle_wms --cov-report=term-missing
@@ -331,7 +326,7 @@ def test_performance_benchmark():
 
 - **black v23.7.0+** - Code formatting for test files
 - **ruff v0.0.280+** - Linting for test code quality
-- **mypy v1.5.0+** - Type checking for test code
+- **Pyrefly** - Type checking for test code (via `make lints`)
 
 ## 📚 **Test Documentation**
 
@@ -363,7 +358,7 @@ pytest --fixtures     # List available fixtures
 
 # Coverage issues
 pytest --cov-report=term-missing # Show missing coverage lines
-make test                        # Coverage thresholds in pyproject.toml
+make tests                       # Coverage thresholds in pyproject.toml
 
 # Performance issues
 pytest --benchmark-only      # Run only performance tests

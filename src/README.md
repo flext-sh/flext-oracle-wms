@@ -220,10 +220,9 @@ except FlextOracleWmsErrors.Error:
 
 ```bash
 # Run comprehensive test suite
-make test             # 90%+ coverage requirement
-make test-unit        # Unit tests only
-make test-integration # Integration tests with Oracle WMS
-make coverage-html    # Generate detailed coverage report
+make tests                         # Incremental Testmon selection
+make tests TESTS=tests/unit        # Unit tests only
+make tests TESTS=tests/integration # Integration tests with Oracle WMS
 ```
 
 ### Quality Gates
@@ -231,10 +230,8 @@ make coverage-html    # Generate detailed coverage report
 ```bash
 # Complete quality validation
 make check # Validate quality gates
-make test  # Validate runtime behavior
-make lint
-make type-check
-make security # Bandit + pip-audit security scanning
+make tests # Validate runtime behavior
+make lints # Ruff + Pyrefly
 ```
 
 ## 🔗 **Integration**
