@@ -254,9 +254,9 @@ from flext_core import FlextSettings
 ```bash
 # Run comprehensive test suite for this module
 cd ..flext-oracle-wms
-make test             # 90%+ coverage requirement
-make test-unit        # Unit tests only
-make test-integration # Integration tests with Oracle WMS
+make tests                         # Incremental Testmon selection
+make tests TESTS=tests/unit        # Unit tests only
+make tests TESTS=tests/integration # Integration tests with Oracle WMS
 
 # Module-specific testing
 pytest src/flext_oracle_wms/test_*.py -v
@@ -268,10 +268,8 @@ pytest -m "oracle_wms" -v
 ```bash
 # Complete validation for this module
 make check # Validate quality gates
-make test  # Validate runtime behavior
-make lint
-make type-check
-make security # Bandit + pip-audit security scanning
+make tests # Validate runtime behavior
+make lints # Ruff + Pyrefly
 ```
 
 ## 🔗 **Dependencies**
