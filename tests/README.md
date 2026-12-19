@@ -233,11 +233,8 @@ export ORACLE_WMS_FIXTURES_DIR="tests/fixtures"
 ### Coverage Reporting
 
 ```bash
-# Generate detailed coverage report
-make coverage
-
-# Generate HTML coverage report
-make coverage-html
+# Run the suite with the configured coverage
+make tests
 
 # View coverage summary
 pytest --cov=src/flext_oracle_wms --cov-report=term-missing
