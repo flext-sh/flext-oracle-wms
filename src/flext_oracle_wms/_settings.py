@@ -6,8 +6,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from flext_cli import FlextCliSettings, m
 from flext_core import FlextSettingsConfig
 
@@ -48,8 +46,8 @@ class FlextOracleWmsSettings(FlextCliSettings):
     )
 
 
-if TYPE_CHECKING:
-    settings: FlextOracleWmsSettings
+settings: FlextOracleWmsSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextOracleWmsSettings:

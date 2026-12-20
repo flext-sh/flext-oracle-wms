@@ -103,6 +103,7 @@ class TestsFlextOracleWmsApi:
         tm.that(result.unwrap(), is_=u.OracleWms.Client)
 
     @staticmethod
+    @pytest.mark.slow
     def test_http_factory_preserves_request_url_and_headers_on_the_wire() -> None:
         """The public factory sends configured headers through native HTTP."""
         seen: list[tuple[str, str | None, str | None]] = []

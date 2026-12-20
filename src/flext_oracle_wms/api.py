@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import TYPE_CHECKING, override
+from typing import override
 
 from flext_oracle_wms import FlextOracleWmsSettings, c, m, p, r, s, u
 
@@ -111,8 +111,8 @@ class FlextOracleWmsApi(s[bool]):
         return result
 
 
-if TYPE_CHECKING:
-    oracle_wms: FlextOracleWmsApi
+oracle_wms: FlextOracleWmsApi
+"""The process-wide oracle_wms facade singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextOracleWmsApi:
