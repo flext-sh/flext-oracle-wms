@@ -18,14 +18,13 @@
   Python Modules, Typing :: Typed
 - Project class: `domain`
 - Keywords: `adapter`, `enterprise`, `flext`, `integration`, `typed`
-- Main facades: `FlextOracleWmsApi`, `FlextOracleWmsConfig`, `FlextOracleWmsConstants`,
-  `FlextOracleWmsErrors`, `FlextOracleWmsModels`, `FlextOracleWmsModelsConfig`,
-  `FlextOracleWmsProtocols`, `FlextOracleWmsSettings` (+8 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextOracleWmsApi`, `FlextOracleWmsConfig`,
-  `FlextOracleWmsConstants`, `FlextOracleWmsErrors`, `FlextOracleWmsModels`,
-  `FlextOracleWmsModelsConfig`, `FlextOracleWmsProtocols`, `FlextOracleWmsSettings`,
-  `FlextOracleWmsTypes`, `FlextOracleWmsUtilities` (+10 more)
+- Main facades: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`,
+  `FlextOracleWmsSettings`, `FlextOracleWmsApi`, `FlextOracleWmsModelsConfig`,
+  `FlextOracleWmsConstants`, `FlextOracleWmsErrors`, `FlextOracleWmsModels` (+8 more)
+- Alias exports: `c`, `e`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `s`, `x`
+- Public symbol exports: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`, `config`,
+  `FlextOracleWmsSettings`, `settings`, `FlextOracleWmsApi`, `oracle_wms`, `main`,
+  `FlextOracleWmsModelsConfig`, `FlextOracleWmsConstants` (+10 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 
