@@ -7,8 +7,6 @@
   - [Installation](#installation)
 - [Development Commands](#development-commands)
   - [Quality Gates](#quality-gates)
-  - [Testing](#testing)
-  - [Type Safety](#type-safety)
 - [Code Standards](#code-standards)
   - [FLEXT Compliance Requirements](#flext-compliance-requirements)
   - [Error Handling Standards](#error-handling-standards)
