@@ -27,6 +27,13 @@ if TYPE_CHECKING:
     )
     from flext_oracle_wms._config import FlextOracleWmsConfig, config
     from flext_oracle_wms._settings import FlextOracleWmsSettings, settings
+    from flext_oracle_wms._utilities import (
+        FlextOracleWmsUtilitiesAuth,
+        FlextOracleWmsUtilitiesClient,
+        FlextOracleWmsUtilitiesDiscovery,
+        FlextOracleWmsUtilitiesFiltering,
+        FlextOracleWmsUtilitiesHttpClient,
+    )
     from flext_oracle_wms.api import FlextOracleWmsApi, oracle_wms
     from flext_oracle_wms.cli import main
     from flext_oracle_wms.config_models import FlextOracleWmsModelsConfig
@@ -35,15 +42,7 @@ if TYPE_CHECKING:
     from flext_oracle_wms.models import FlextOracleWmsModels, m
     from flext_oracle_wms.protocols import FlextOracleWmsProtocols, p
     from flext_oracle_wms.typings import FlextOracleWmsTypes, t
-    from flext_oracle_wms.utilities import (
-        FlextOracleWmsUtilities,
-        FlextOracleWmsUtilitiesAuth,
-        FlextOracleWmsUtilitiesClient,
-        FlextOracleWmsUtilitiesDiscovery,
-        FlextOracleWmsUtilitiesFiltering,
-        FlextOracleWmsUtilitiesHttpClient,
-        u,
-    )
+    from flext_oracle_wms.utilities import FlextOracleWmsUtilities, u
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
@@ -57,11 +56,11 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextOracleWmsSettings": "._settings",
     "FlextOracleWmsTypes": ".typings",
     "FlextOracleWmsUtilities": ".utilities",
-    "FlextOracleWmsUtilitiesAuth": ".utilities",
-    "FlextOracleWmsUtilitiesClient": ".utilities",
-    "FlextOracleWmsUtilitiesDiscovery": ".utilities",
-    "FlextOracleWmsUtilitiesFiltering": ".utilities",
-    "FlextOracleWmsUtilitiesHttpClient": ".utilities",
+    "FlextOracleWmsUtilitiesAuth": "._utilities",
+    "FlextOracleWmsUtilitiesClient": "._utilities",
+    "FlextOracleWmsUtilitiesDiscovery": "._utilities",
+    "FlextOracleWmsUtilitiesFiltering": "._utilities",
+    "FlextOracleWmsUtilitiesHttpClient": "._utilities",
     "FlextOracleWmsVersion": ".__version__",
     "__author__": ".__version__",
     "__author_email__": ".__version__",

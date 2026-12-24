@@ -19,13 +19,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-import flext_infra
 import pytest
+from flext_infra import FlextInfraTestRunner
 from flext_tests import e, tm
 from pydantic import ValidationError
 
-from flext_oracle_wms import FlextOracleWmsErrors
-from tests import c, m, t, u
+from tests import FlextOracleWmsErrors, c, m, t, u
 
 # Why: mro-4p0t — public facade access is u.OracleWms.Filter, not the private
 # _utilities.filtering module (flext-oracle-wms-1sm3w sync fix).
@@ -89,7 +88,7 @@ class TestsFlextOracleWmsFiltering:
             max_conditions: int,
         ) -> None:
             """Test construction rejects invalid max conditions."""
-            with flext_infra.FlextInfraTestRunner.nodes.raises(
+            with FlextInfraTestRunner.nodes.raises(
                 e.BaseError, match="Invalid max_conditions"
             ):
                 Filter(max_conditions=max_conditions)
@@ -103,7 +102,7 @@ class TestsFlextOracleWmsFiltering:
             max_conditions: int,
         ) -> None:
             """Test create filter rejects invalid max conditions."""
-            with flext_infra.FlextInfraTestRunner.nodes.raises(
+            with FlextInfraTestRunner.nodes.raises(
                 e.BaseError, match="Invalid max_conditions"
             ):
                 Filter.create_filter(max_conditions=max_conditions)
@@ -131,7 +130,7 @@ class TestsFlextOracleWmsFiltering:
                 "field3": "v3",
                 "field4": "v4",
             }
-            with flext_infra.FlextInfraTestRunner.nodes.raises(
+            with FlextInfraTestRunner.nodes.raises(
                 FlextOracleWmsErrors.ValidationError
             ):
                 Filter(filters=filters, max_conditions=3)
@@ -469,7 +468,7 @@ class TestsFlextOracleWmsFiltering:
         def test_id_range_rejects_invalid_numeric_value() -> None:
             """Test id range rejects invalid numeric value."""
             records: list[t.OracleWms.FilterRecord] = [{"id": "invalid"}]
-            with flext_infra.FlextInfraTestRunner.nodes.raises(
+            with FlextInfraTestRunner.nodes.raises(
                 ValidationError, match="Input should be a valid number"
             ):
                 Filter.filter_by_id_range(records, "id", min_id=1)

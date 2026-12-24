@@ -37,15 +37,11 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from examples import c, m, p, t, u
 from flext_oracle_wms import (
     FlextOracleWmsApi,
     FlextOracleWmsErrors,
     FlextOracleWmsSettings,
-    c,
-    m,
-    p,
-    t,
-    u,
 )
 
 # Why: mro-4p0t — public facade access is u.OracleWms.*, not the private

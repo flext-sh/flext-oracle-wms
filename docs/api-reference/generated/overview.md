@@ -1,12 +1,12 @@
 # flext-oracle-wms API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Package: `flext_oracle_wms`
 - Version: `0.12.0`
@@ -19,12 +19,14 @@
 - Project class: `domain`
 - Keywords: `adapter`, `enterprise`, `flext`, `integration`, `typed`
 - Main facades: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`,
-  `FlextOracleWmsSettings`, `FlextOracleWmsApi`, `FlextOracleWmsModelsConfig`,
-  `FlextOracleWmsConstants`, `FlextOracleWmsErrors`, `FlextOracleWmsModels` (+8 more)
+  `FlextOracleWmsSettings`, `FlextOracleWmsUtilitiesAuth`,
+  `FlextOracleWmsUtilitiesClient`, `FlextOracleWmsUtilitiesDiscovery`,
+  `FlextOracleWmsUtilitiesFiltering`, `FlextOracleWmsUtilitiesHttpClient` (+8 more)
 - Alias exports: `c`, `e`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `s`, `x`
 - Public symbol exports: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`, `config`,
-  `FlextOracleWmsSettings`, `settings`, `FlextOracleWmsApi`, `oracle_wms`, `main`,
-  `FlextOracleWmsModelsConfig`, `FlextOracleWmsConstants` (+10 more)
+  `FlextOracleWmsSettings`, `settings`, `FlextOracleWmsUtilitiesAuth`,
+  `FlextOracleWmsUtilitiesClient`, `FlextOracleWmsUtilitiesDiscovery`,
+  `FlextOracleWmsUtilitiesFiltering`, `FlextOracleWmsUtilitiesHttpClient` (+10 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 

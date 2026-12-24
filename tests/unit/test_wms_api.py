@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from collections.abc import MutableMapping
 
-import flext_infra
 import pytest
+from flext_infra import FlextInfraTestRunner
 
 from tests import FlextOracleWmsApi, FlextOracleWmsSettings, c, m, tm, u
 
@@ -98,7 +98,7 @@ class TestsFlextOracleWmsWmsApi:
     @staticmethod
     def test_api_endpoint_requires_declared_metadata() -> None:
         """Endpoint metadata is supplied by the catalog, not invented by the model."""
-        with flext_infra.FlextInfraTestRunner.nodes.raises(m.ValidationError):
+        with FlextInfraTestRunner.nodes.raises(m.ValidationError):
             m.OracleWms.ApiEndpoint.model_validate({
                 "name": "x",
                 "method": "GET",
@@ -125,7 +125,7 @@ class TestsFlextOracleWmsWmsApi:
         }
         fields[blank_field] = ""
 
-        with flext_infra.FlextInfraTestRunner.nodes.raises(m.ValidationError):
+        with FlextInfraTestRunner.nodes.raises(m.ValidationError):
             m.OracleWms.ApiEndpoint(**fields)
 
     # ------------------------------------------------------------------

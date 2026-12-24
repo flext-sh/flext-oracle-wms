@@ -10,8 +10,7 @@ from typing import override
 
 from flext_tests import FlextTestsServiceBase
 
-from flext_oracle_wms import m, p
-from tests import TestsFlextOracleWmsSettings
+from tests import TestsFlextOracleWmsSettings, m, p
 
 
 class TestsFlextOracleWmsServiceBase(FlextTestsServiceBase):

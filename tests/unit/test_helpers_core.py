@@ -9,16 +9,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from flext_oracle_wms import (
-    FlextOracleWmsConfig,
-    FlextOracleWmsSettings,
-    config,
-    settings,
-)
-from tests import p, tm
+from tests import FlextOracleWmsConfig, FlextOracleWmsSettings, config, p, settings, tm
 
 if TYPE_CHECKING:
-    from flext_oracle_wms import FlextOracleWmsApi, p
+    from tests import FlextOracleWmsApi
 
 
 class TestsFlextOracleWmsHelpersCore:
