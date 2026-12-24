@@ -8,9 +8,10 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from flext_api import FlextApi, FlextApiSettings, p, r, t, u
+from flext_api import FlextApi, FlextApiSettings, r, t, u
 
-from flext_oracle_wms import FlextOracleWmsSettings, _utilities, c, m, p as wms_p
+from flext_oracle_wms import FlextOracleWmsSettings, c, m, p
+from flext_oracle_wms._utilities import FlextOracleWmsUtilitiesAuth
 
 
 class FlextOracleWmsUtilitiesClient:
@@ -44,7 +45,7 @@ class FlextOracleWmsUtilitiesClient:
         @classmethod
         def from_auth_settings(
             cls,
-            auth_settings: wms_p.OracleWms.AuthSettings,
+            auth_settings: p.OracleWms.AuthSettings,
         ) -> p.Result[FlextOracleWmsUtilitiesClient.Client]:
             """Create a concrete client by merging auth and runtime WMS settings.
 
@@ -55,9 +56,7 @@ class FlextOracleWmsUtilitiesClient:
                 The resulting ``p.Result[FlextOracleWmsUtilitiesClient.Client]``.
 
             """
-            validation_result = (
-                _utilities.FlextOracleWmsUtilitiesAuth
-            ).validate_auth_settings(
+            validation_result = (FlextOracleWmsUtilitiesAuth).validate_auth_settings(
                 auth_settings,
             )
             if validation_result.failure:
@@ -107,9 +106,7 @@ class FlextOracleWmsUtilitiesClient:
                 username=wms.username or None,
                 password=wms.password or None,
             )
-            authenticator = (_utilities.FlextOracleWmsUtilitiesAuth).Authenticator(
-                auth_settings
-            )
+            authenticator = (FlextOracleWmsUtilitiesAuth).Authenticator(auth_settings)
             auth_headers = authenticator.get_auth_headers()
             if auth_headers.failure:
                 error_message = auth_headers.error or "Invalid Oracle WMS credentials"

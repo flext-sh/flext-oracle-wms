@@ -15,8 +15,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-import flext_infra
 import pytest
+from flext_infra import FlextInfraTestRunner
 
 from tests import c, config, tm
 
@@ -177,7 +177,7 @@ class TestsFlextOracleWmsConstantsUnit:
     def test_config_mappings_are_immutable(attr: str) -> None:
         """Published config mappings reject mutation (frozen contract)."""
         mapping = getattr(c.OracleWms, attr)
-        with flext_infra.FlextInfraTestRunner.nodes.raises(TypeError):
+        with FlextInfraTestRunner.nodes.raises(TypeError):
             mapping["__injected__"] = "x"
 
     @staticmethod

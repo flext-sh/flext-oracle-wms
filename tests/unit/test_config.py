@@ -13,8 +13,7 @@ from __future__ import annotations
 
 import pytest
 
-from flext_oracle_wms import FlextOracleWmsSettings
-from tests import c, tm
+from tests import FlextOracleWmsSettings, c, tm
 
 
 class TestsFlextOracleWmsConfig:

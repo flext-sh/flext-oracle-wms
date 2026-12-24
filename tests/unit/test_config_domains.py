@@ -12,8 +12,7 @@ from __future__ import annotations
 
 import pytest
 
-from flext_oracle_wms import config
-from tests import tm
+from tests import config, tm
 
 
 class TestsFlextOracleWmsConfigDomains:

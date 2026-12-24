@@ -13,8 +13,7 @@ from __future__ import annotations
 
 import pytest
 
-from flext_oracle_wms import FlextOracleWmsSettings
-from tests import tm
+from tests import FlextOracleWmsSettings, tm
 
 
 @pytest.mark.usefixtures("_isolated_singleton")

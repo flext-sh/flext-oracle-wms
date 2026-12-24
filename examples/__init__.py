@@ -32,7 +32,24 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "c": "flext_oracle_wms",
+    "config": "flext_oracle_wms",
+    "d": "flext_oracle_wms",
+    "e": "flext_oracle_wms",
+    "h": "flext_oracle_wms",
+    "m": "flext_oracle_wms",
+    "main": "flext_oracle_wms",
+    "oracle_wms": "flext_oracle_wms",
+    "p": "flext_oracle_wms",
+    "r": "flext_oracle_wms",
+    "s": "flext_api",
+    "settings": "flext_oracle_wms",
+    "t": "flext_oracle_wms",
+    "u": "flext_oracle_wms",
+    "x": "flext_oracle_wms",
+}
+__all__ = (
     "c",
     "config",
     "d",
@@ -50,25 +67,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "c": "flext_oracle_wms",
-        "config": "flext_oracle_wms",
-        "d": "flext_oracle_wms",
-        "e": "flext_oracle_wms",
-        "h": "flext_oracle_wms",
-        "m": "flext_oracle_wms",
-        "main": "flext_oracle_wms",
-        "oracle_wms": "flext_oracle_wms",
-        "p": "flext_oracle_wms",
-        "r": "flext_oracle_wms",
-        "s": "flext_api",
-        "settings": "flext_oracle_wms",
-        "t": "flext_oracle_wms",
-        "u": "flext_oracle_wms",
-        "x": "flext_oracle_wms",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from flext_tests import FlextTestsSettings
 
-from flext_oracle_wms import FlextOracleWmsSettings
+from tests import FlextOracleWmsSettings
 
 
 class TestsFlextOracleWmsSettings(FlextOracleWmsSettings, FlextTestsSettings):

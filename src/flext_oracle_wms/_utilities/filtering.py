@@ -11,9 +11,7 @@ from collections.abc import Mapping, Sequence
 from flext_core import e, r
 
 from flext_oracle_wms import FlextOracleWmsErrors, c, m, p, t
-from flext_oracle_wms._utilities import (
-    FlextOracleWmsUtilitiesFilteringOperators as Operators,
-)
+from flext_oracle_wms._utilities import FlextOracleWmsUtilitiesFilteringOperators
 
 
 class FlextOracleWmsUtilitiesFiltering:
@@ -99,8 +97,18 @@ class FlextOracleWmsUtilitiesFiltering:
                 record
                 for record in records
                 if (value := record.get(id_field)) is not None
-                and (min_id is None or Operators.compare(value, min_id, ">="))
-                and (max_id is None or Operators.compare(value, max_id, "<="))
+                and (
+                    min_id is None
+                    or FlextOracleWmsUtilitiesFilteringOperators.compare(
+                        value, min_id, ">="
+                    )
+                )
+                and (
+                    max_id is None
+                    or FlextOracleWmsUtilitiesFilteringOperators.compare(
+                        value, max_id, "<="
+                    )
+                )
             ]
             return r[Sequence[t.OracleWms.FilterRecord]].ok(selected)
 
@@ -129,7 +137,10 @@ class FlextOracleWmsUtilitiesFiltering:
 
         @staticmethod
         def _total(filters: Mapping[str, t.OracleWms.FilterEntry]) -> int:
-            return sum(Operators.size(entry) for entry in filters.values())
+            return sum(
+                FlextOracleWmsUtilitiesFilteringOperators.size(entry)
+                for entry in filters.values()
+            )
 
         def _matches(
             self,
@@ -147,9 +158,9 @@ class FlextOracleWmsUtilitiesFiltering:
             field: str,
             entry: t.OracleWms.FilterEntry,
         ) -> bool:
-            value = Operators.path(record, field)
+            value = FlextOracleWmsUtilitiesFilteringOperators.path(record, field)
             if isinstance(entry, m.OracleWms.FlextOracleWmsOperatorFilter):
-                return Operators.matches(
+                return FlextOracleWmsUtilitiesFilteringOperators.matches(
                     value,
                     entry.operator,
                     entry.value,
@@ -157,9 +168,11 @@ class FlextOracleWmsUtilitiesFiltering:
                 )
             if isinstance(entry, list):
                 return value is not None and value in entry
-            return Operators.normalize(
+            return FlextOracleWmsUtilitiesFilteringOperators.normalize(
                 value, case_sensitive=self.case_sensitive
-            ) == Operators.normalize(entry, case_sensitive=self.case_sensitive)
+            ) == FlextOracleWmsUtilitiesFilteringOperators.normalize(
+                entry, case_sensitive=self.case_sensitive
+            )
 
 
 __all__: list[str] = ["FlextOracleWmsUtilitiesFiltering"]

@@ -32,7 +32,8 @@ from typing import Final
 from dotenv import load_dotenv
 from flext_core import FlextContainer
 
-from flext_oracle_wms import FlextOracleWmsErrors, FlextOracleWmsSettings, c, p, u
+from examples import c, p, u
+from flext_oracle_wms import FlextOracleWmsErrors, FlextOracleWmsSettings
 
 MAX_ENTITIES_TO_SHOW: Final[int] = 5
 MAX_VALUE_DISPLAY_LENGTH: Final[int] = 50
