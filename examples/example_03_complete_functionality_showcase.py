@@ -189,7 +189,7 @@ def showcase_4_authentication(settings: FlextOracleWmsSettings) -> None:
     if validation.failure:
         raise ValueError(validation.error or "Authentication settings are invalid")
     authenticator = FlextOracleWmsAuthenticator(auth_config)
-    _headers_result = authenticator.get_auth_headers()
+    _headers_result = authenticator.call_headers()
 
 
 def showcase_5_api_catalog(client: u.OracleWms.Client) -> None:

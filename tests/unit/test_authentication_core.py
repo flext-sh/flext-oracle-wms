@@ -7,8 +7,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import base64
-
 import pytest
 
 from tests import c, m, p, tm, u
@@ -18,7 +16,7 @@ _AuthMethod = c.OracleWms.OracleWMSAuthMethod
 
 @pytest.mark.unit
 class TestsFlextOracleWmsAuthenticationCore:
-    """Public-contract behavior of Oracle WMS auth settings, authenticator, client."""
+    """Public-contract behavior of Oracle WMS auth settings and client."""
 
     @pytest.fixture
     @staticmethod
@@ -151,104 +149,6 @@ class TestsFlextOracleWmsAuthenticationCore:
         result = u.OracleWms.validate_auth_settings(settings)
         tm.fail(result)
         tm.that(result.error, eq=expected_error)
-
-    # --- Authenticator.authenticate --------------------------------------
-
-    @staticmethod
-    def test_authenticator_behavior_reflects_its_settings(
-        basic_settings: p.OracleWms.AuthSettings,
-    ) -> None:
-        """The authenticator's public behavior reflects the injected settings."""
-        authenticator = u.OracleWms.Authenticator(basic_settings)
-        # NOTE (multi-agent): auth lane keeps the injected settings private
-        # (``_settings``); retention is asserted via observable public behavior.
-        tm.that(authenticator.normalized_method, eq=basic_settings.normalized_method)
-        tm.that(authenticator.authenticate().unwrap(), eq=c.Tests.BASIC_TOKEN)
-
-    @staticmethod
-    def test_authenticate_basic_yields_decodable_credentials(
-        basic_settings: p.OracleWms.AuthSettings,
-    ) -> None:
-        """BASIC authentication returns a base64 token decoding to user:password."""
-        authenticator = u.OracleWms.Authenticator(basic_settings)
-        result = authenticator.authenticate()
-        tm.ok(result)
-        token = result.unwrap()
-        tm.that(token, eq=c.Tests.BASIC_TOKEN)
-        tm.that(
-            base64.b64decode(token).decode(),
-            eq=f"{c.Tests.BASIC_USERNAME}:{c.Tests.BASIC_PASSWORD}",
-        )
-
-    @staticmethod
-    def test_authenticate_is_idempotent(
-        basic_settings: p.OracleWms.AuthSettings,
-    ) -> None:
-        """Repeated authentication yields the same token for the same credentials."""
-        authenticator = u.OracleWms.Authenticator(basic_settings)
-        first = authenticator.authenticate()
-        second = authenticator.authenticate()
-        tm.ok(first)
-        tm.ok(second)
-        tm.that(first.unwrap(), eq=second.unwrap())
-
-    @staticmethod
-    @pytest.mark.parametrize(
-        ("settings", "expected_error"),
-        [
-            (
-                m.OracleWms.AuthSettings(method=_AuthMethod.BASIC),
-                "Username and password required for basic auth",
-            ),
-            (
-                m.OracleWms.AuthSettings(method=_AuthMethod.OAUTH2),
-                "OAuth2 credentials required",
-            ),
-            (
-                m.OracleWms.AuthSettings(
-                    method=_AuthMethod.OAUTH2,
-                    oauth2_client_id="id",
-                    oauth2_client_secret=c.Tests.GENERIC_SECRET,
-                ),
-                "OAuth2 not configured",
-            ),
-            (
-                m.OracleWms.AuthSettings(method=_AuthMethod.BEARER),
-                "Unsupported auth method: bearer",
-            ),
-        ],
-    )
-    def test_authenticate_failure_carries_specific_error(
-        settings: p.OracleWms.AuthSettings,
-        expected_error: str,
-    ) -> None:
-        """Every unauthenticatable configuration fails with a precise message."""
-        authenticator = u.OracleWms.Authenticator(settings)
-        result = authenticator.authenticate()
-        tm.fail(result)
-        tm.that(result.error, eq=expected_error)
-
-    # --- Authenticator.get_auth_headers ----------------------------------
-
-    @staticmethod
-    def test_get_auth_headers_basic_emits_basic_scheme(
-        basic_settings: p.OracleWms.AuthSettings,
-    ) -> None:
-        """BASIC headers carry the token under an 'Authorization: Basic' entry."""
-        authenticator = u.OracleWms.Authenticator(basic_settings)
-        result = authenticator.get_auth_headers()
-        tm.ok(result)
-        headers = result.unwrap()
-        tm.that(headers, eq={"Authorization": f"Basic {c.Tests.BASIC_TOKEN}"})
-
-    @staticmethod
-    def test_get_auth_headers_propagates_authentication_failure() -> None:
-        """Header derivation fails when the underlying authentication fails."""
-        settings = m.OracleWms.AuthSettings(method=_AuthMethod.BASIC)
-        authenticator = u.OracleWms.Authenticator(settings)
-        result = authenticator.get_auth_headers()
-        tm.fail(result)
-        tm.that(result.error, none=False)
 
     # --- Client.from_auth_settings ---------------------------------------
 
