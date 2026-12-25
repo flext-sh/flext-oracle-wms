@@ -66,33 +66,6 @@ class FlextOracleWmsApi(s[bool]):
         }
 
     @staticmethod
-    def create_flext_http_client(
-        base_url: str,
-        timeout: float = 30.0,
-        headers: Mapping[str, str] | None = None,
-        *,
-        verify_ssl: bool = True,
-    ) -> u.OracleWms.HttpClient:
-        """Create FlextHttpClient instance.
-
-        Args:
-            base_url: Base URL of the WMS REST API.
-            timeout: Request timeout in seconds.
-            headers: Optional default request headers.
-            verify_ssl: Whether to verify TLS certificates.
-
-        Returns:
-            The resulting ``u.OracleWms.HttpClient``.
-
-        """
-        return u.OracleWms.HttpClient(
-            base_url=base_url,
-            timeout=timeout,
-            headers=headers,
-            verify_ssl=verify_ssl,
-        )
-
-    @staticmethod
     def create_oracle_wms_client(
         settings: p.OracleWms.AuthSettings,
     ) -> p.Result[u.OracleWms.Client]:

@@ -114,6 +114,21 @@ class TestsFlextOracleWmsClient:
         # A second stop with no live client still succeeds (idempotent release).
         tm.ok(client.stop())
 
+    @staticmethod
+    @pytest.mark.parametrize("verified", [True, False])
+    def test_verify_ssl_of_the_settings_reaches_the_transport(
+        monkeypatch: pytest.MonkeyPatch, *, verified: bool
+    ) -> None:
+        """Only a verified client reads the trust store, and its loss is a failure."""
+        monkeypatch.setenv("SSL_CERT_FILE", "/nonexistent/trust.pem")
+        client = u.OracleWms.Client(
+            FlextOracleWmsSettings.model_validate({
+                "OracleWms": {"base_url": "https://wms.test", "verify_ssl": verified}
+            })
+        )
+
+        tm.that(client.start().success, eq=not verified)
+
     # ---- from_auth_settings contract ---------------------------------------
 
     @staticmethod

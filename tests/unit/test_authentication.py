@@ -2,8 +2,8 @@
 
 Asserts the observable public contract of the Oracle WMS auth surface:
 ``m.OracleWms.AuthSettings`` (fields, defaults, ``normalized_method``,
-``validate_business_rules``), the ``Authenticator`` (``authenticate`` /
-``get_auth_headers`` returning ``r[T]``), and ``Client.from_auth_settings``.
+``validate_business_rules``), the ``Authenticator`` as a credential port, and
+``Client.from_auth_settings``.
 No private attribute access, no patching of the unit under test.
 
 Copyright (c) 2026 FLEXT Team. All rights reserved.
@@ -159,59 +159,38 @@ class TestsFlextOracleWmsAuthentication:
         error = tm.fail(result)
         tm.that(error.lower(), has=expected_fragment)
 
-    # ---- Authenticator.authenticate contract ----------------------------
+    # ---- Authenticator as a credential port ------------------------------
 
     @staticmethod
-    def test_authenticator_behavior_reflects_its_settings() -> None:
-        """The authenticator's public behavior reflects the injected settings."""
-        settings = m.OracleWms.AuthSettings(
-            method=_Method.BASIC,
-            username="test_user",
-            password=c.Tests.BASIC_PASSWORD,
+    def test_the_account_is_presented_as_a_basic_credential() -> None:
+        """The credential port answers the RFC 7617 header of the account."""
+        credential: p.Api.CallCredentials = u.OracleWms.Authenticator(
+            m.OracleWms.AuthSettings(
+                method=_Method.BASIC,
+                username="test_user",
+                password=c.Tests.BASIC_PASSWORD,
+            )
         )
-        authenticator = u.OracleWms.Authenticator(settings)
-        # NOTE (multi-agent): auth lane keeps the injected settings private
-        # (``_settings``); retention is asserted via observable public behavior.
-        tm.that(authenticator.normalized_method, eq=settings.normalized_method)
-        tm.that(authenticator.authenticate().unwrap(), eq=c.Tests.BASIC_TOKEN)
-
-    @staticmethod
-    def test_basic_authenticate_returns_deterministic_token() -> None:
-        """Basic auth yields the base64 user:password token."""
-        settings = m.OracleWms.AuthSettings(
-            method=_Method.BASIC,
-            username="test_user",
-            password=c.Tests.BASIC_PASSWORD,
+        tm.ok(
+            credential.call_headers(),
+            eq={"Authorization": f"Basic {c.Tests.BASIC_TOKEN}"},
         )
-        authenticator = u.OracleWms.Authenticator(settings)
-        result = authenticator.authenticate()
-        tm.ok(result)
-        tm.that(result.unwrap(), eq=c.Tests.BASIC_TOKEN)
-
-    @staticmethod
-    def test_basic_authenticate_is_idempotent() -> None:
-        """Repeated basic authentication yields the same token."""
-        settings = m.OracleWms.AuthSettings(
-            method=_Method.BASIC,
-            username="test_user",
-            password=c.Tests.BASIC_PASSWORD,
-        )
-        authenticator = u.OracleWms.Authenticator(settings)
-        first = authenticator.authenticate()
-        second = authenticator.authenticate()
-        tm.that(first.unwrap(), eq=second.unwrap())
 
     @staticmethod
     @pytest.mark.parametrize(
-        ("settings", "expected_error"),
+        ("settings", "reason"),
         [
             (
                 m.OracleWms.AuthSettings(method=_Method.BASIC),
-                "Username and password required for basic auth",
+                "requires username and password",
             ),
             (
-                m.OracleWms.AuthSettings(method=_Method.OAUTH2),
-                "OAuth2 credentials required",
+                m.OracleWms.AuthSettings(
+                    method=_Method.BASIC,
+                    username="tenant:user",
+                    password=c.Tests.GENERIC_SECRET,
+                ),
+                "cannot contain a colon",
             ),
             (
                 m.OracleWms.AuthSettings(
@@ -221,52 +200,18 @@ class TestsFlextOracleWmsAuthentication:
                 ),
                 "OAuth2 not configured",
             ),
+            (
+                m.OracleWms.AuthSettings(method=_Method.API_KEY),
+                "Unsupported auth method",
+            ),
         ],
     )
-    def test_authenticate_failure_carries_reason(
-        settings: p.OracleWms.AuthSettings,
-        expected_error: str,
+    def test_an_account_that_cannot_be_presented_is_a_failure(
+        settings: p.OracleWms.AuthSettings, reason: str
     ) -> None:
-        """Failed authentication surfaces the precise reason."""
-        authenticator = u.OracleWms.Authenticator(settings)
-        result = authenticator.authenticate()
-        tm.fail(result)
-        tm.that(result.error, eq=expected_error)
-
-    @staticmethod
-    def test_authenticate_rejects_unsupported_method() -> None:
-        """A method that is neither basic nor oauth2 is rejected."""
-        settings = m.OracleWms.AuthSettings(method=_Method.API_KEY)
-        result = u.OracleWms.Authenticator(settings).authenticate()
-        error = tm.fail(result)
-        tm.that(error.lower(), has="unsupported auth method")
-
-    # ---- Authenticator.get_auth_headers contract ------------------------
-
-    @staticmethod
-    def test_basic_headers_carry_basic_authorization() -> None:
-        """Successful basic auth builds a Basic Authorization header."""
-        settings = m.OracleWms.AuthSettings(
-            method=_Method.BASIC,
-            username="test_user",
-            password=c.Tests.BASIC_PASSWORD,
-        )
-        authenticator = u.OracleWms.Authenticator(settings)
-        result = authenticator.get_auth_headers()
-        tm.ok(result)
-        tm.that(
-            result.unwrap(),
-            eq={"Authorization": f"Basic {c.Tests.BASIC_TOKEN}"},
-        )
-
-    @staticmethod
-    def test_headers_fail_when_authentication_fails() -> None:
-        """Header building propagates the underlying auth failure."""
-        settings = m.OracleWms.AuthSettings(method=_Method.BASIC)
-        authenticator = u.OracleWms.Authenticator(settings)
-        result = authenticator.get_auth_headers()
-        tm.fail(result)
-        tm.that(result.error, none=False)
+        """The reason reaches the caller and never carries the secret."""
+        failure = tm.fail(u.OracleWms.Authenticator(settings).call_headers())
+        tm.that(failure, has=reason, lacks=c.Tests.GENERIC_SECRET)
 
     # ---- Client.from_auth_settings contract -----------------------------
 

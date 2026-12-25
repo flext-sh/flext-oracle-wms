@@ -16,10 +16,9 @@ Enterprise Oracle WMS (Warehouse Management System) REST client library. Base fo
 ```text
 src/flext_oracle_wms/
 ├── api.py                    # FlextOracleWmsApi facade: execute / api_endpoints / create_*_client
-├── errors.py
+├── exceptions.py
 ├── _utilities/
-│   ├── client.py            # WMS client (held as _client)
-│   └── http_client.py       # HTTP transport
+│   └── client.py            # WMS client over FlextApi (held as _client)
 ├── constants.py typings.py protocols.py models.py utilities.py   # AUTO-GENERATED facets
 └── _models/ _protocols/
 ```
@@ -28,7 +27,7 @@ src/flext_oracle_wms/
 
 | Symbol              | Kind  | Location               | Role                                                                                       |
 | ------------------- | ----- | ---------------------- | ------------------------------------------------------------------------------------------ |
-| `FlextOracleWmsApi` | class | `api.py`               | facade: `execute`, `api_endpoints`, `create_flext_http_client`, `create_oracle_wms_client` |
+| `FlextOracleWmsApi` | class | `api.py`               | facade: `execute`, `api_endpoints`, `create_oracle_wms_client` |
 | WMS client          | class | `_utilities/client.py` | REST client (`_client`)                                                                    |
 
 ## Conventions (specific to this package)

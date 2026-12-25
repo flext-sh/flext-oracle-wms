@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import pytest
 
-from tests import FlextOracleWmsApi, FlextOracleWmsSettings, c, config, p, settings, u
+from tests import FlextOracleWmsApi, FlextOracleWmsSettings, c, config, p, settings
 
 
 @pytest.fixture(name="settings")
@@ -46,21 +46,3 @@ def oracle_wms_config() -> p.OracleWms.Config:
 def oracle_wms_api(oracle_wms_settings: FlextOracleWmsSettings) -> FlextOracleWmsApi:
     """Return the real public composition root with injected settings."""
     return FlextOracleWmsApi(settings=oracle_wms_settings)
-
-
-@pytest.fixture
-def oracle_wms_http_client(
-    oracle_wms_settings: FlextOracleWmsSettings,
-) -> u.OracleWms.HttpClient:
-    """Create the public HTTP client from the runtime settings owner.
-
-    Returns:
-        The resulting ``u.OracleWms.HttpClient``.
-
-    """
-    runtime = oracle_wms_settings.OracleWms
-    return FlextOracleWmsApi.create_flext_http_client(
-        base_url=runtime.base_url,
-        timeout=runtime.timeout,
-        verify_ssl=runtime.verify_ssl,
-    )
