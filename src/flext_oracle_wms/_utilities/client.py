@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
+from contextlib import ExitStack
 
 from flext_api import FlextApi, FlextApiSettings, r, t, u
 
@@ -30,17 +31,18 @@ class FlextOracleWmsUtilitiesClient:
             self.settings: FlextOracleWmsSettings = (
                 settings or FlextOracleWmsSettings.fetch_global()
             )
-            default_headers = self._build_default_headers(self.settings)
-            self._api_config = FlextApiSettings.model_validate({
-                "Api": {
-                    "base_url": self.settings.OracleWms.base_url,
-                    "timeout": int(self.settings.OracleWms.timeout),
-                    "default_headers": default_headers,
-                },
-            })
-            self._client: FlextApi | None = self._create_api_client()
+            self._client = FlextApi(
+                runtime_settings=FlextApiSettings.model_validate({
+                    "Api": {
+                        "base_url": self.settings.OracleWms.base_url,
+                        "timeout": self.settings.OracleWms.timeout,
+                        "verify_ssl": self.settings.OracleWms.verify_ssl,
+                    },
+                }),
+                credentials=self._credentials(self.settings),
+            )
             self._discovered_entities: Sequence[str] = []
-            self._started = False
+            self._pool: ExitStack | None = None
 
         @classmethod
         def from_auth_settings(
@@ -85,42 +87,25 @@ class FlextOracleWmsUtilitiesClient:
             return r[FlextOracleWmsUtilitiesClient.Client].ok(cls(resolved_settings))
 
         @staticmethod
-        def _build_default_headers(
+        def _credentials(
             settings: FlextOracleWmsSettings,
-        ) -> Mapping[str, str]:
-            """Build default request headers from Oracle WMS auth settings.
+        ) -> p.Api.CallCredentials | None:
+            """Select the credential of the configured account.
 
             Returns:
-                The resulting ``Mapping[str, str]``.
-
-            Raises:
-                ValueError: If ``auth_headers.failure``.
+                The credential, or none when no account is configured.
 
             """
             wms = settings.OracleWms
             if not wms.username and not wms.password:
-                return {}
-            resolved_method = wms.auth_method.strip().lower()
-            auth_settings = m.OracleWms.AuthSettings(
-                method=resolved_method,
-                username=wms.username or None,
-                password=wms.password or None,
+                return None
+            return FlextOracleWmsUtilitiesAuth.Authenticator(
+                m.OracleWms.AuthSettings(
+                    method=wms.auth_method,
+                    username=wms.username or None,
+                    password=wms.password or None,
+                )
             )
-            authenticator = (FlextOracleWmsUtilitiesAuth).Authenticator(auth_settings)
-            auth_headers = authenticator.get_auth_headers()
-            if auth_headers.failure:
-                error_message = auth_headers.error or "Invalid Oracle WMS credentials"
-                raise ValueError(error_message)
-            return auth_headers.value
-
-        def _create_api_client(self) -> FlextApi:
-            """Create a configured API client for Oracle WMS requests.
-
-            Returns:
-                The resulting ``FlextApi``.
-
-            """
-            return FlextApi(runtime_settings=self._api_config)
 
         @staticmethod
         def _decode_response_model[T: p.BaseModel](
@@ -345,30 +330,31 @@ class FlextOracleWmsUtilitiesClient:
             return self._request(c.Api.Method.PUT, path, headers=headers, body=body)
 
         def start(self) -> p.Result[bool]:
-            """Start the Oracle WMS client after validating runtime settings.
+            """Open one connection pool for every call until ``stop``.
 
             Returns:
-                The resulting ``p.Result[bool]``.
+                Success, or the reason why the TLS trust store cannot be read.
 
             """
-            if self._client is None:
-                self._client = self._create_api_client()
-            self._started = True
+            if self._pool is not None:
+                return r[bool].ok(value=True)
+            pool = ExitStack()
+            opened = u.try_(lambda: pool.enter_context(self._client), catch=OSError)
+            if opened.failure:
+                return r[bool].from_failure(opened)
+            self._pool = pool
             return r[bool].ok(value=True)
 
         def stop(self) -> p.Result[bool]:
-            """Stop the Oracle WMS client and release the delegated API client.
+            """Release the connection pool, if one is open.
 
             Returns:
                 The resulting ``p.Result[bool]``.
 
             """
-            if self._client is not None:
-                close_fn = getattr(self._client, "close", None)
-                if callable(close_fn):
-                    _ = close_fn()
-                self._client = None
-            self._started = False
+            pool, self._pool = self._pool, None
+            if pool is not None:
+                pool.close()
             return r[bool].ok(value=True)
 
         def update_oblpn_tracking_number(
@@ -398,8 +384,6 @@ class FlextOracleWmsUtilitiesClient:
             params: t.Api.WebParams | None = None,
             body: t.Api.RequestBody | None = None,
         ) -> p.Result[p.Api.HttpResponse]:
-            if self._client is None:
-                self._client = self._create_api_client()
             request_headers: t.MutableStrMapping = {}
             if headers is not None:
                 request_headers.update(headers)

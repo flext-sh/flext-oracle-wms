@@ -41,7 +41,6 @@ src/flext_oracle_wms/
 ├── wms_api.py             # API endpoint catalog
 ├── wms_config.py          # Configuration classes
 ├── wms_constants.py       # Constants and enums
-├── http_client.py         # HTTP client wrapper (uses httpx)
 ├── authentication.py      # Authentication support
 ├── wms_operations.py      # Operations utilities
 ├── wms_models.py          # Pydantic models
