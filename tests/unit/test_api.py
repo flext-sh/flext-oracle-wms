@@ -7,6 +7,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import socket
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 
@@ -69,28 +71,6 @@ class TestsFlextOracleWmsApi:
             tm.that(endpoint.method, truth=True)
 
     @staticmethod
-    @pytest.mark.parametrize(
-        ("base_url", "timeout", "verify_ssl"),
-        [("http://wms.example", 30.0, True), ("https://secure.wms", 5.5, False)],
-    )
-    def test_create_flext_http_client_honors_arguments(
-        base_url: str,
-        timeout: float,
-        *,
-        verify_ssl: bool,
-    ) -> None:
-        """create_flext_http_client builds a client reflecting given config."""
-        client = FlextOracleWmsApi.create_flext_http_client(
-            base_url,
-            timeout=timeout,
-            verify_ssl=verify_ssl,
-        )
-
-        tm.that(client, is_=u.OracleWms.HttpClient)
-        tm.that(client.base_url, eq=base_url)
-        tm.that(client.timeout, eq=timeout)
-
-    @staticmethod
     def test_create_oracle_wms_client_succeeds_from_auth_settings() -> None:
         """create_oracle_wms_client returns a successful client result."""
         auth = m.OracleWms.AuthSettings(
@@ -104,21 +84,17 @@ class TestsFlextOracleWmsApi:
 
     @staticmethod
     @pytest.mark.slow
-    def test_http_factory_preserves_request_url_and_headers_on_the_wire() -> None:
-        """The public factory sends configured headers through native HTTP."""
-        seen: list[tuple[str, str | None, str | None]] = []
-        payload = b'{"ok":true}'
+    def test_the_account_goes_only_to_the_configured_instance() -> None:
+        """The account reaches the WMS host and never another origin."""
+        seen: list[tuple[str, str | None]] = []
+        payload = b'{"entities":["company"]}'
 
         class Handler(BaseHTTPRequestHandler):
             """Serve the native HTTP transport fixture."""
 
             def do_GET(self) -> None:
                 """Record request metadata and return a JSON response."""
-                seen.append((
-                    self.path,
-                    self.headers.get("Authorization"),
-                    self.headers.get("X-WMS-Scope"),
-                ))
+                seen.append((self.path, self.headers.get("Authorization")))
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json")
                 self.send_header("Content-Length", str(len(payload)))
@@ -126,27 +102,50 @@ class TestsFlextOracleWmsApi:
                 self.wfile.write(payload)
 
         host = "127.0.0.1"
-        authorization = f"Bearer {c.Tests.GENERIC_SECRET}"
-        with ThreadingHTTPServer((host, 0), Handler) as server:
-            thread = Thread(target=server.serve_forever, daemon=True)
-            thread.start()
-            try:
-                with FlextOracleWmsApi.create_flext_http_client(
-                    f"http://{host}:{server.server_port}/wms",
-                    timeout=5.5,
-                    headers={
-                        "Authorization": authorization,
-                        "X-WMS-Scope": "default",
+        with (
+            ThreadingHTTPServer((host, 0), Handler) as server,
+            ThreadingHTTPServer((host, 0), Handler) as other,
+        ):
+            for peer in (server, other):
+                Thread(target=peer.serve_forever, daemon=True).start()
+            client = u.OracleWms.Client(
+                FlextOracleWmsSettings.model_validate({
+                    "OracleWms": {
+                        "base_url": f"http://{host}:{server.server_port}/wms",
+                        "username": "test_user",
+                        "password": c.Tests.BASIC_PASSWORD,
+                        "timeout": 5.5,
                     },
-                ) as client:
-                    result = client.get(
-                        "probe",
-                        headers={"X-WMS-Scope": "request"},
-                    )
+                })
+            )
+            try:
+                tm.ok(client.start())
+                entities = client.discover_entities()
+                tm.ok(client.get(f"http://{host}:{other.server_port}/link"))
+                tm.ok(client.stop())
             finally:
                 server.shutdown()
-                thread.join()
+                other.shutdown()
 
-        tm.ok(result)
-        tm.that(result.unwrap(), eq={"ok": True})
-        tm.that(seen, eq=[("/wms/probe", authorization, "request")])
+        tm.ok(entities, eq=["company"])
+        tm.that(
+            seen,
+            eq=[("/wms/entities", f"Basic {c.Tests.BASIC_TOKEN}"), ("/link", None)],
+        )
+
+    @staticmethod
+    @pytest.mark.slow
+    def test_a_fractional_timeout_reaches_the_transport() -> None:
+        """A silent instance is given up after the declared fraction of a second."""
+        with socket.create_server(("127.0.0.1", 0)) as silent:
+            client = u.OracleWms.Client(
+                FlextOracleWmsSettings.model_validate({
+                    "OracleWms": {
+                        "base_url": f"http://127.0.0.1:{silent.getsockname()[1]}",
+                        "timeout": 0.2,
+                    },
+                })
+            )
+            started = time.monotonic()
+            tm.fail(client.health_check())
+            tm.that(time.monotonic() - started, lt=0.9)

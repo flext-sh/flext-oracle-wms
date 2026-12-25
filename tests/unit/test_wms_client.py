@@ -7,28 +7,11 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 from tests import FlextOracleWmsApi, config, m, tm
-
-if TYPE_CHECKING:
-    from tests import FlextOracleWmsSettings, u
 
 
 class TestsFlextOracleWmsWmsClient:
     """Observable client behavior exposed by the public API facade."""
-
-    @staticmethod
-    def test_http_client_projects_runtime_settings(
-        oracle_wms_settings: FlextOracleWmsSettings,
-        oracle_wms_http_client: u.OracleWms.HttpClient,
-    ) -> None:
-        """The public factory consumes the typed runtime settings owner."""
-        runtime = oracle_wms_settings.OracleWms
-
-        tm.that(oracle_wms_http_client.base_url, eq=runtime.base_url.rstrip("/"))
-        tm.that(oracle_wms_http_client.timeout, eq=runtime.timeout)
-        tm.that(oracle_wms_http_client.verify_ssl, eq=runtime.verify_ssl)
 
     @staticmethod
     def test_endpoint_catalog_projects_validated_config() -> None:
