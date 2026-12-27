@@ -27,6 +27,13 @@ if TYPE_CHECKING:
     )
     from flext_oracle_wms._config import FlextOracleWmsConfig, config
     from flext_oracle_wms._settings import FlextOracleWmsSettings, settings
+    from flext_oracle_wms._utilities import (
+        FlextOracleWmsUtilitiesAuth,
+        FlextOracleWmsUtilitiesClient,
+        FlextOracleWmsUtilitiesDiscovery,
+        FlextOracleWmsUtilitiesFiltering,
+        FlextOracleWmsUtilitiesHttpClient,
+    )
     from flext_oracle_wms.api import FlextOracleWmsApi, oracle_wms
     from flext_oracle_wms.cli import main
     from flext_oracle_wms.config_models import FlextOracleWmsModelsConfig
@@ -35,18 +42,51 @@ if TYPE_CHECKING:
     from flext_oracle_wms.models import FlextOracleWmsModels, m
     from flext_oracle_wms.protocols import FlextOracleWmsProtocols, p
     from flext_oracle_wms.typings import FlextOracleWmsTypes, t
-    from flext_oracle_wms.utilities import (
-        FlextOracleWmsUtilities,
-        FlextOracleWmsUtilitiesAuth,
-        FlextOracleWmsUtilitiesClient,
-        FlextOracleWmsUtilitiesDiscovery,
-        FlextOracleWmsUtilitiesFiltering,
-        FlextOracleWmsUtilitiesHttpClient,
-        u,
-    )
+    from flext_oracle_wms.utilities import FlextOracleWmsUtilities, u
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextOracleWmsApi": ".api",
+    "FlextOracleWmsConfig": "._config",
+    "FlextOracleWmsConstants": ".constants",
+    "FlextOracleWmsErrors": ".errors",
+    "FlextOracleWmsModels": ".models",
+    "FlextOracleWmsModelsConfig": ".config_models",
+    "FlextOracleWmsProtocols": ".protocols",
+    "FlextOracleWmsSettings": "._settings",
+    "FlextOracleWmsTypes": ".typings",
+    "FlextOracleWmsUtilities": ".utilities",
+    "FlextOracleWmsUtilitiesAuth": "._utilities",
+    "FlextOracleWmsUtilitiesClient": "._utilities",
+    "FlextOracleWmsUtilitiesDiscovery": "._utilities",
+    "FlextOracleWmsUtilitiesFiltering": "._utilities",
+    "FlextOracleWmsUtilitiesHttpClient": "._utilities",
+    "FlextOracleWmsVersion": ".__version__",
+    "__author__": ".__version__",
+    "__author_email__": ".__version__",
+    "__description__": ".__version__",
+    "__license__": ".__version__",
+    "__title__": ".__version__",
+    "__url__": ".__version__",
+    "__version__": ".__version__",
+    "__version_info__": ".__version__",
+    "c": ".constants",
+    "config": "._config",
+    "d": "flext_api",
+    "e": ".errors",
+    "h": "flext_api",
+    "m": ".models",
+    "main": ".cli",
+    "oracle_wms": ".api",
+    "p": ".protocols",
+    "r": "flext_api",
+    "s": "flext_api",
+    "settings": "._settings",
+    "t": ".typings",
+    "u": ".utilities",
+    "x": "flext_api",
+}
+__all__ = (
     "FlextOracleWmsApi",
     "FlextOracleWmsConfig",
     "FlextOracleWmsConstants",
@@ -88,51 +128,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextOracleWmsApi": ".api",
-        "FlextOracleWmsConfig": "._config",
-        "FlextOracleWmsConstants": ".constants",
-        "FlextOracleWmsErrors": ".errors",
-        "FlextOracleWmsModels": ".models",
-        "FlextOracleWmsModelsConfig": ".config_models",
-        "FlextOracleWmsProtocols": ".protocols",
-        "FlextOracleWmsSettings": "._settings",
-        "FlextOracleWmsTypes": ".typings",
-        "FlextOracleWmsUtilities": ".utilities",
-        "FlextOracleWmsUtilitiesAuth": ".utilities",
-        "FlextOracleWmsUtilitiesClient": ".utilities",
-        "FlextOracleWmsUtilitiesDiscovery": ".utilities",
-        "FlextOracleWmsUtilitiesFiltering": ".utilities",
-        "FlextOracleWmsUtilitiesHttpClient": ".utilities",
-        "FlextOracleWmsVersion": ".__version__",
-        "__author__": ".__version__",
-        "__author_email__": ".__version__",
-        "__description__": ".__version__",
-        "__license__": ".__version__",
-        "__title__": ".__version__",
-        "__url__": ".__version__",
-        "__version_info__": ".__version__",
-        "c": ".constants",
-        "config": "._config",
-        "d": "flext_api",
-        "e": ".errors",
-        "h": "flext_api",
-        "m": ".models",
-        "main": ".cli",
-        "oracle_wms": ".api",
-        "p": ".protocols",
-        "r": "flext_api",
-        "s": "flext_api",
-        "settings": "._settings",
-        "t": ".typings",
-        "u": ".utilities",
-        "x": "flext_api",
-    },
-    public_exports=__all__,
-)
-
-if not TYPE_CHECKING:
-    from flext_oracle_wms.__version__ import __version__
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
