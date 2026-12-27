@@ -364,4 +364,4 @@ padrão.
        72              return normalized
 ```
 
-**Decisão**: pendente
+**Decisão**: arquivo removido em flext-0kmbr.2; falta confirmar no próximo scan

@@ -21,12 +21,12 @@
 - Main facades: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`,
   `FlextOracleWmsSettings`, `FlextOracleWmsUtilitiesAuth`,
   `FlextOracleWmsUtilitiesClient`, `FlextOracleWmsUtilitiesDiscovery`,
-  `FlextOracleWmsUtilitiesFiltering`, `FlextOracleWmsUtilitiesHttpClient` (+8 more)
+  `FlextOracleWmsUtilitiesFiltering`, `FlextOracleWmsApi` (+7 more)
 - Alias exports: `c`, `e`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `s`, `x`
 - Public symbol exports: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`, `config`,
   `FlextOracleWmsSettings`, `settings`, `FlextOracleWmsUtilitiesAuth`,
   `FlextOracleWmsUtilitiesClient`, `FlextOracleWmsUtilitiesDiscovery`,
-  `FlextOracleWmsUtilitiesFiltering`, `FlextOracleWmsUtilitiesHttpClient` (+10 more)
+  `FlextOracleWmsUtilitiesFiltering`, `FlextOracleWmsApi` (+9 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `9`
 

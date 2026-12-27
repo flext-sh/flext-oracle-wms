@@ -12,7 +12,7 @@ These pages are generated from public modules and their docstrings.
 - [flext_oracle_wms.cli](cli.md)
 - [flext_oracle_wms.config_models](config_models.md)
 - [flext_oracle_wms.constants](constants.md)
-- [flext_oracle_wms.errors](errors.md)
+- [flext_oracle_wms.exceptions](exceptions.md)
 - [flext_oracle_wms.models](models.md)
 - [flext_oracle_wms.protocols](protocols.md)
 - [flext_oracle_wms.typings](typings.md)

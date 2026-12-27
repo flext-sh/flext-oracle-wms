@@ -7,28 +7,56 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
 
-from tests import FlextOracleWmsApi, config, m, tm
-
-if TYPE_CHECKING:
-    from tests import FlextOracleWmsSettings, u
+from tests import FlextOracleWmsApi, FlextOracleWmsSettings, c, config, m, tm, u
 
 
 class TestsFlextOracleWmsWmsClient:
     """Observable client behavior exposed by the public API facade."""
 
     @staticmethod
-    def test_http_client_projects_runtime_settings(
-        oracle_wms_settings: FlextOracleWmsSettings,
-        oracle_wms_http_client: u.OracleWms.HttpClient,
-    ) -> None:
-        """The public factory consumes the typed runtime settings owner."""
-        runtime = oracle_wms_settings.OracleWms
+    def test_client_sends_path_account_and_call_headers_on_the_wire() -> None:
+        """A relative call reaches the configured instance with both header sets."""
+        seen: list[tuple[str, str | None, str | None]] = []
+        payload = b'{"ok":true}'
 
-        tm.that(oracle_wms_http_client.base_url, eq=runtime.base_url.rstrip("/"))
-        tm.that(oracle_wms_http_client.timeout, eq=runtime.timeout)
-        tm.that(oracle_wms_http_client.verify_ssl, eq=runtime.verify_ssl)
+        class Handler(BaseHTTPRequestHandler):
+            """Answer as the WMS instance."""
+
+            def do_GET(self) -> None:
+                """Record request metadata and return a JSON response."""
+                seen.append((
+                    self.path,
+                    self.headers.get("Authorization"),
+                    self.headers.get("X-WMS-Scope"),
+                ))
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+
+        with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            client = u.OracleWms.Client(
+                settings=FlextOracleWmsSettings.model_validate({
+                    "OracleWms": {
+                        "base_url": f"http://127.0.0.1:{server.server_port}/wms",
+                        "username": c.Tests.BASIC_USERNAME,
+                        "password": c.Tests.BASIC_PASSWORD,
+                    },
+                }),
+            )
+            try:
+                result = client.get("/probe", headers={"X-WMS-Scope": "request"})
+            finally:
+                client.stop()
+                server.shutdown()
+
+        tm.that(tm.ok(result).body, eq={"ok": True})
+        tm.that(seen, eq=[("/wms/probe", f"Basic {c.Tests.BASIC_TOKEN}", "request")])
 
     @staticmethod
     def test_endpoint_catalog_projects_validated_config() -> None:

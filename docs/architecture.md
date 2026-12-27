@@ -41,7 +41,6 @@ src/flext_oracle_wms/
 ├── wms_api.py             # API endpoint catalog
 ├── wms_config.py          # Configuration classes
 ├── wms_constants.py       # Constants and enums
-├── http_client.py         # HTTP client wrapper (uses httpx)
 ├── authentication.py      # Authentication support
 ├── wms_operations.py      # Operations utilities
 ├── wms_models.py          # Pydantic models
@@ -53,7 +52,6 @@ src/flext_oracle_wms/
 
 | Issue                  | Impact                   | Status                          |
 | ---------------------- | ------------------------ | ------------------------------- |
-| **httpx usage**        | Non-compliant            | Requires migration to flext-api |
 | **71 classes**         | Violates unified pattern | Requires consolidation          |
 | **Missing flext-auth** | Incomplete integration   | Requires implementation         |
 
@@ -70,7 +68,6 @@ src/flext_oracle_wms/
 
 ### 1. FLEXT Compliance
 
-- Replace httpx with flext-api patterns
 - Consolidate to unified class architecture
 - Integrate flext-auth for authentication
 

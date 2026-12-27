@@ -80,8 +80,8 @@ Current compliance gaps requiring implementation:
 
 #### 1. HTTP Client Compliance (Critical)
 
-HTTP access goes through `FlextOracleWmsApi.create_flext_http_client`; no module
-under `src/` imports httpx directly.
+HTTP access goes through the one client of this package, which calls the service with
+`FlextApi`; no module under `src/` imports an HTTP library.
 
 #### 2. Class Architecture Compliance (Critical)
 
