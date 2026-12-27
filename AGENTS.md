@@ -32,9 +32,10 @@ src/flext_oracle_wms/
 
 ## Conventions (specific to this package)
 
-- Client creation resolves base URL, timeout and headers **from settings** — never embed
-  transport defaults inline. SSL verification and the fractional timeout do not reach the
-  client yet (`flext-0kmbr.2`, package B).
+- Client creation resolves base URL, timeout and SSL verification **from settings** —
+  never embed transport defaults inline.
+- The account is a `p.Api.CallCredentials` port: it goes only to the origin of
+  `base_url`, never into the default headers. An incomplete account fails the call.
 - Requests/responses are typed `m.*` models.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
 - Codemod governance (ast-grep + make mod): ADR-014.
