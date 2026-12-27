@@ -106,23 +106,11 @@ class FlextOracleWmsClient(s):
         pass
 ```
 
-#### 3. Authentication Integration (High Priority)
+#### 3. Account
 
-```python
-from __future__ import annotations
-
-from flext_auth import FlextAuth  # ✅ REQUIRED
-
-
-# Current: Custom authentication
-class CustomAuth:
-    pass  # ❌ VIOLATION
-
-
-# Required: flext-auth integration
-
-_ = FlextAuth  # reference without instantiating the auth facade
-```
+The account is a Basic credential that implements `p.Api.CallCredentials`, in
+`_utilities/auth.py`. A token flow, if this service ever needs one, belongs to
+`flext-auth`.
 
 ### Error Handling Standards
 
@@ -196,11 +184,6 @@ def test_real_connection() -> None:
     - Reduce from 71 classes to unified classes per module
     - Implement nested helper pattern
 
-1. **Integrate flext-auth**
-
-    - Replace custom authentication classes
-    - Add OAuth2 support for Oracle WMS Cloud
-
 ### Phase 2: Oracle WMS Integration (Weeks 3-4)
 
 1. **Add missing LGF v10 APIs**
@@ -222,11 +205,6 @@ def test_real_connection() -> None:
     - Enhanced tap/target functionality
     - Real-time streaming capabilities
 
-1. **Performance optimization**
-
-    - Connection pooling
-    - Intelligent caching strategies
-
 ## Code Review Guidelines
 
 ### Pre-commit Requirements
@@ -239,7 +217,7 @@ make tests # All tests must pass
 
 ### Review Checklist
 
-- [ ] **FLEXT compliance** - No httpx usage, unified classes
+- [ ] **FLEXT compliance** - HTTP only through `FlextApi`, unified classes
 - [ ] **Type safety** - Zero MyPy errors
 - [ ] **Error handling** - r patterns used
 - [ ] **Test coverage** - New code has tests

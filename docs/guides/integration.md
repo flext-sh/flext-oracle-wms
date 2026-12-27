@@ -3,59 +3,20 @@
 <!-- TOC START -->
 
 - [Integration Status](#integration-status)
-  - [Current Integration](#current-integration)
-- [Integration Objectives](#integration-objectives)
-  - [Required FLEXT Compliance](#required-flext-compliance)
-  - [Oracle WMS Implementation](#oracle-wms-implementation)
-- [Implementation Gaps](#implementation-gaps)
-  - [Critical Issues](#critical-issues)
-  - [Required Development](#required-development)
+- [Open Work](#open-work)
 
 <!-- TOC END -->
 
-**Version 0.9.9 | April 14, 2026 | Status: Partial integration with gaps**
-
 ## Integration Status
 
-flext-oracle-wms has partial FLEXT ecosystem integration requiring completion work.
+- **flext-core** - fallible operations return `r`
+- **flext-api** - the one HTTP client of this package calls the service with `FlextApi`
+- **Account** - a Basic credential that implements `p.Api.CallCredentials`; it stays in
+  this package, because `flext-auth` owns token flows and this service uses none here
 
-### Current Integration
+[FLEXT Ecosystem Integration](flext-ecosystem.md) has the other libraries.
 
-- **[FLEXT Ecosystem Integration](flext-ecosystem.md)** - Current integration status and
-  gaps
+## Open Work
 
-## Integration Objectives
-
-### Required FLEXT Compliance
-
-- **flext-core foundation** - r patterns (implemented)
-- **flext-api HTTP client** - Replace httpx usage (required)
-- **flext-auth integration** - Replace custom authentication (required)
-- **Unified class architecture** - Consolidate 71 classes (required)
-
-### Oracle WMS Implementation
-
-- **Real connectivity** - Establish proven Oracle WMS Cloud integration
-- **Modern APIs** - Add missing LGF v10 endpoints
-- **Complete testing** - Replace mock testing with validated integration
-
-## Implementation Gaps
-
-### Critical Issues
-
-1. **httpx usage** - Violates flext-api requirements
-1. **71 classes** - Violates unified class pattern
-1. **Custom authentication** - Should use flext-auth
-1. **Unproven connectivity** - Tests use fake URLs
-
-### Required Development
-
-- Migration to flext-api patterns
-- Class consolidation to unified architecture
-- Integration with flext-auth
-- Real Oracle WMS connectivity validation
-
----
-
-**Last Updated**: April 14, 2026 | **Status**: Partial integration requiring completion
-· 1.0.0 Current
+- Call a real Oracle WMS Cloud instance; the tests use local servers and test addresses
+- Check the endpoint catalog against the published LGF v10 REST reference

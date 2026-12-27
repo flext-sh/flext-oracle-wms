@@ -46,10 +46,8 @@ class FlextOracleWmsApi(s[bool]):
     def execute(self) -> p.Result[bool]:
         """Execute Oracle WMS operations.
 
-        Default execute surface signals readiness; consumers call the
-        domain-specific methods (``fetch_settings``, ``call_endpoint``, …)
-        for real work. Returning ``r[bool].ok(value=True)=True)`` matches the
-        ``s[bool]`` type parameter.
+        It only signals readiness and calls no service; consumers use
+        ``create_oracle_wms_client`` for real work.
 
         Returns:
             The resulting ``p.Result[bool]``.
