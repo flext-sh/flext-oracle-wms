@@ -24,7 +24,15 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextOracleWmsUtilitiesAuth": ".auth",
+    "FlextOracleWmsUtilitiesClient": ".client",
+    "FlextOracleWmsUtilitiesDiscovery": ".discovery",
+    "FlextOracleWmsUtilitiesFiltering": ".filtering",
+    "FlextOracleWmsUtilitiesFilteringOperators": ".filtering_operators",
+    "FlextOracleWmsUtilitiesHttpClient": ".http_client",
+}
+__all__ = (
     "FlextOracleWmsUtilitiesAuth",
     "FlextOracleWmsUtilitiesClient",
     "FlextOracleWmsUtilitiesDiscovery",
@@ -33,16 +41,4 @@ __all__: tuple[str, ...] = (
     "FlextOracleWmsUtilitiesHttpClient",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextOracleWmsUtilitiesAuth": ".auth",
-        "FlextOracleWmsUtilitiesClient": ".client",
-        "FlextOracleWmsUtilitiesDiscovery": ".discovery",
-        "FlextOracleWmsUtilitiesFiltering": ".filtering",
-        "FlextOracleWmsUtilitiesFilteringOperators": ".filtering_operators",
-        "FlextOracleWmsUtilitiesHttpClient": ".http_client",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
