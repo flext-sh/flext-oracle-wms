@@ -49,9 +49,9 @@ make check  # Run quality gates
 
 ```bash
 # Test configuration (uses fake URLs)
-export FLEXT_ORACLE_WMS_BASE_URL="https://test.example.com"
-export FLEXT_ORACLE_WMS_USERNAME="test_user"
-export FLEXT_ORACLE_WMS_PASSWORD="test_password"
+export FLEXT_ORACLE_WMS_ORACLEWMS__BASE_URL="https://test.example.com"
+export FLEXT_ORACLE_WMS_ORACLEWMS__USERNAME="test_user"
+export FLEXT_ORACLE_WMS_ORACLEWMS__PASSWORD="test_password"
 ```
 
 ### Basic Usage Example
@@ -83,17 +83,14 @@ print(f"Execute success: {result.success}")
 
 ### What Works
 
-- ✅ **Framework structure** - 6,854 lines across 17 modules
-- ✅ **API endpoint definitions** - 22 endpoints
-- ✅ **r integration** - error handling patterns
-- ✅ **Type safety** - MyPy strict compliance
+- ✅ **One HTTP client** - over `FlextApi`, with the account sent only to `base_url`
+- ✅ **Basic account** - the only method that the runtime client supports
+- ✅ **r integration** - a failed operation is a failed result
 
 ### What Needs Implementation
 
-- ❌ **Real Oracle WMS connectivity** - currently uses fake URLs
+- ❌ **Real Oracle WMS connectivity** - the tests use local servers and test addresses
 - ❌ **Modern Oracle WMS APIs** - missing LGF v10 endpoints
-- ❌ **FLEXT compliance** - httpx usage, class violations
-- ❌ **Authentication validation** - no real Oracle WMS testing
 
 ## Next Steps
 

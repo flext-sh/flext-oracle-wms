@@ -28,7 +28,6 @@ gaps.
 
 #### Missing FLEXT Dependencies
 
-- **flext-auth** - custom authentication instead of ecosystem patterns
 - **flext-cli** - no CLI operations support
 - **flext-observability** - limited monitoring integration
 
@@ -44,10 +43,10 @@ HTTP access goes through the one client of this package, which calls the service
 - **Current**: 71 classes across 17 modules
 - **Required**: Single unified class per module with nested helpers
 
-#### Authentication Integration (High)
+#### Account (Done)
 
-- **Current**: Custom authentication classes
-- **Required**: flext-auth provider integration
+The account is a Basic credential that implements `p.Api.CallCredentials`. It stays in
+this package; `flext-auth` owns token flows, and this client has none.
 
 ### Required Implementation Work
 
@@ -60,7 +59,6 @@ HTTP access goes through the one client of this package, which calls the service
 
 1. **Dependency Integration**
 
-    - Add flext-auth for authentication
     - Integrate FlextContainer for dependency injection
 
 #### Phase 2: Enhanced Integration
@@ -81,7 +79,6 @@ For complete FLEXT ecosystem compliance:
 
 - ✅ Zero httpx/requests imports in source code
 - ✅ Single unified class per module
-- ✅ Complete flext-auth integration
 - ✅ FlextContainer dependency injection
 - ✅ Full Singer protocol implementation
 
