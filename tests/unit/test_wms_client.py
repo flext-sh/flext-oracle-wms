@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from ssl import PROTOCOL_TLS_SERVER, SSLContext
 from threading import Event, Thread
+from typing import override
 
 import pytest
 
@@ -27,9 +28,15 @@ class TestsFlextOracleWmsWmsClient:
     @staticmethod
     @contextmanager
     def _peer(
-        seen: _Seen, *, tls: SSLContext | None = None, hold: Event | None = None
+        seen: _Seen,
+        *,
+        tls: SSLContext | None = None,
+        hold: Event | None = None,
+        connections: list[int] | None = None,
     ) -> Generator[str]:
         """Serve a loopback peer that records the path and headers of each call.
+
+        ``connections`` receives the client port of each accepted connection.
 
         Yields:
             The base URL of the peer.
@@ -38,7 +45,16 @@ class TestsFlextOracleWmsWmsClient:
         payload = b'{"ok":true}'
 
         class Handler(BaseHTTPRequestHandler):
-            """Answer every GET with one JSON object."""
+            """Answer every GET with one JSON object and keep the connection."""
+
+            protocol_version = "HTTP/1.1"
+
+            @override
+            def setup(self) -> None:
+                """Record the accepted connection."""
+                if connections is not None:
+                    connections.append(self.client_address[1])
+                super().setup()
 
             def do_GET(self) -> None:
                 """Record request metadata and return a JSON response."""
@@ -172,6 +188,29 @@ class TestsFlextOracleWmsWmsClient:
             tm.that(seen, eq=[])
         else:
             tm.ok(result)
+
+    def test_calls_share_one_connection_from_start_to_stop(self) -> None:
+        """``start`` opens one pool, once; ``stop`` releases it."""
+        connections: list[int] = []
+        with self._peer([], connections=connections) as base_url:
+            client = self._client(base_url)
+            tm.ok(client.start())
+            tm.ok(client.get("/first"))
+            tm.ok(client.start())
+            tm.ok(client.get("/second"))
+            tm.that(connections, len=1)
+            tm.ok(client.stop())
+            tm.ok(client.get("/after-stop"))
+            tm.that(connections, len=2)
+
+    def test_start_reports_an_unreadable_trust_store(
+        self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+    ) -> None:
+        """A trust store that cannot be read fails ``start``; it does not raise."""
+        monkeypatch.setenv("SSL_CERT_FILE", str(tmp_path / "absent.pem"))
+        client = self._client("https://127.0.0.1")
+
+        tm.fail(client.start(), has="No such file")
 
     @staticmethod
     def test_endpoint_catalog_projects_validated_config() -> None:

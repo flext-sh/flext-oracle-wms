@@ -36,6 +36,9 @@ src/flext_oracle_wms/
   never embed transport defaults inline.
 - The account is a `p.Api.CallCredentials` port: it goes only to the origin of
   `base_url`, never into the default headers. An incomplete account fails the call.
+- `start` opens one connection pool that every call shares; `stop` releases it. A call
+  outside the two opens and closes its own connection. Neither is thread-safe: call
+  them from one thread, before and after the calls.
 - Requests/responses are typed `m.*` models.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
 - Codemod governance (ast-grep + make mod): ADR-014.
