@@ -1,4 +1,4 @@
-# flext_oracle_wms.errors
+# flext_oracle_wms.exceptions
 
 <!-- @flext-generated: full -->
 
@@ -6,7 +6,7 @@
 
 <!-- TOC END -->
 
-::: flext_oracle_wms.errors
+::: flext_oracle_wms.exceptions
 
     options:
       show_root_heading: true

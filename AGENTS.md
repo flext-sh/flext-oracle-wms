@@ -15,26 +15,26 @@ Enterprise Oracle WMS (Warehouse Management System) REST client library. Base fo
 
 ```text
 src/flext_oracle_wms/
-├── api.py                    # FlextOracleWmsApi facade: execute / api_endpoints / create_*_client
-├── errors.py
+├── api.py                    # FlextOracleWmsApi facade: execute / api_endpoints / create_oracle_wms_client
+├── exceptions.py             # `e`: FlextOracleWmsErrors
 ├── _utilities/
-│   ├── client.py            # WMS client (held as _client)
-│   └── http_client.py       # HTTP transport
+│   └── client.py            # the only WMS client (held as _client), over FlextApi
 ├── constants.py typings.py protocols.py models.py utilities.py   # AUTO-GENERATED facets
 └── _models/ _protocols/
 ```
 
 ## Code Map
 
-| Symbol              | Kind  | Location               | Role                                                                                       |
-| ------------------- | ----- | ---------------------- | ------------------------------------------------------------------------------------------ |
-| `FlextOracleWmsApi` | class | `api.py`               | facade: `execute`, `api_endpoints`, `create_flext_http_client`, `create_oracle_wms_client` |
-| WMS client          | class | `_utilities/client.py` | REST client (`_client`)                                                                    |
+| Symbol              | Kind  | Location               | Role                                                           |
+| ------------------- | ----- | ---------------------- | -------------------------------------------------------------- |
+| `FlextOracleWmsApi` | class | `api.py`               | facade: `execute`, `api_endpoints`, `create_oracle_wms_client` |
+| WMS client          | class | `_utilities/client.py` | REST client (`_client`)                                        |
 
 ## Conventions (specific to this package)
 
-- Client creation resolves base URL, timeout, headers, and SSL verification **from
-  settings** — never embed transport defaults inline.
+- Client creation resolves base URL, timeout and headers **from settings** — never embed
+  transport defaults inline. SSL verification and the fractional timeout do not reach the
+  client yet (`flext-0kmbr.2`, package B).
 - Requests/responses are typed `m.*` models.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
 - Codemod governance (ast-grep + make mod): ADR-014.

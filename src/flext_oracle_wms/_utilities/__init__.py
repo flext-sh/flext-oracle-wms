@@ -19,9 +19,6 @@ if TYPE_CHECKING:
     from flext_oracle_wms._utilities.filtering_operators import (
         FlextOracleWmsUtilitiesFilteringOperators,
     )
-    from flext_oracle_wms._utilities.http_client import (
-        FlextOracleWmsUtilitiesHttpClient,
-    )
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
@@ -30,7 +27,6 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "FlextOracleWmsUtilitiesDiscovery": ".discovery",
     "FlextOracleWmsUtilitiesFiltering": ".filtering",
     "FlextOracleWmsUtilitiesFilteringOperators": ".filtering_operators",
-    "FlextOracleWmsUtilitiesHttpClient": ".http_client",
 }
 __all__ = (
     "FlextOracleWmsUtilitiesAuth",
@@ -38,7 +34,6 @@ __all__ = (
     "FlextOracleWmsUtilitiesDiscovery",
     "FlextOracleWmsUtilitiesFiltering",
     "FlextOracleWmsUtilitiesFilteringOperators",
-    "FlextOracleWmsUtilitiesHttpClient",
 )
 
 install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

@@ -15,7 +15,6 @@ from flext_oracle_wms._utilities import (
     FlextOracleWmsUtilitiesDiscovery,
     FlextOracleWmsUtilitiesFiltering,
     FlextOracleWmsUtilitiesFilteringOperators,
-    FlextOracleWmsUtilitiesHttpClient,
 )
 
 
@@ -30,7 +29,6 @@ class FlextOracleWmsUtilities(
         FlextOracleWmsUtilitiesDiscovery,
         FlextOracleWmsUtilitiesFiltering,
         FlextOracleWmsUtilitiesFilteringOperators,
-        FlextOracleWmsUtilitiesHttpClient,
     ):
         """Oracle WMS utilities extending u via MRO composition."""
 
@@ -42,6 +40,5 @@ __all__: list[str] = [
     "FlextOracleWmsUtilitiesClient",
     "FlextOracleWmsUtilitiesDiscovery",
     "FlextOracleWmsUtilitiesFiltering",
-    "FlextOracleWmsUtilitiesHttpClient",
     "u",
 ]

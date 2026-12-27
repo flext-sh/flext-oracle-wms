@@ -29,7 +29,7 @@ This section is generated from public exports and real docstrings.
 
 - Primary facades: `FlextOracleWmsVersion`, `FlextOracleWmsConfig`,
   `FlextOracleWmsSettings`, `FlextOracleWmsUtilitiesAuth`,
-  `FlextOracleWmsUtilitiesClient`, `FlextOracleWmsUtilitiesDiscovery` (+10 more)
+  `FlextOracleWmsUtilitiesClient`, `FlextOracleWmsUtilitiesDiscovery` (+9 more)
 - Generated module pages: `9`
 
 Back to [project docs](../index.md).
