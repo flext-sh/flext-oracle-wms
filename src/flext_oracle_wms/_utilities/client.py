@@ -30,14 +30,17 @@ class FlextOracleWmsUtilitiesClient:
             self.settings: FlextOracleWmsSettings = (
                 settings or FlextOracleWmsSettings.fetch_global()
             )
-            self._api_config = FlextApiSettings.model_validate({
-                "Api": {
-                    "base_url": self.settings.OracleWms.base_url,
-                    "timeout": self.settings.OracleWms.timeout,
-                    "verify_ssl": self.settings.OracleWms.verify_ssl,
-                },
-            })
-            self._client: FlextApi | None = self._create_api_client()
+            # flext-api sends the account only to the origin of base_url.
+            self._client = FlextApi(
+                runtime_settings=FlextApiSettings.model_validate({
+                    "Api": {
+                        "base_url": self.settings.OracleWms.base_url,
+                        "timeout": self.settings.OracleWms.timeout,
+                        "verify_ssl": self.settings.OracleWms.verify_ssl,
+                    },
+                }),
+                credentials=self._credentials(),
+            )
             self._discovered_entities: Sequence[str] = []
             self._started = False
 
@@ -99,17 +102,6 @@ class FlextOracleWmsUtilitiesClient:
                     username=wms.username or None,
                     password=wms.password or None,
                 )
-            )
-
-        def _create_api_client(self) -> FlextApi:
-            """Create the API client, which sends the account only to ``base_url``.
-
-            Returns:
-                The resulting ``FlextApi``.
-
-            """
-            return FlextApi(
-                runtime_settings=self._api_config, credentials=self._credentials()
             )
 
         @staticmethod
@@ -335,29 +327,28 @@ class FlextOracleWmsUtilitiesClient:
             return self._request(c.Api.Method.PUT, path, headers=headers, body=body)
 
         def start(self) -> p.Result[bool]:
-            """Mark the client started; each call validates the account.
+            """Open one connection pool for every call until ``stop``.
 
             Returns:
-                The resulting ``p.Result[bool]``.
+                Success, or the reason why the TLS trust store cannot be read.
 
             """
-            if self._client is None:
-                self._client = self._create_api_client()
+            if self._started:
+                return r[bool].ok(value=True)
+            opened = u.try_(self._client.__enter__, catch=OSError)
+            if opened.failure:
+                return r[bool].from_failure(opened)
             self._started = True
             return r[bool].ok(value=True)
 
         def stop(self) -> p.Result[bool]:
-            """Stop the Oracle WMS client and release the delegated API client.
+            """Release the connection pool, if one is open.
 
             Returns:
                 The resulting ``p.Result[bool]``.
 
             """
-            if self._client is not None:
-                close_fn = getattr(self._client, "close", None)
-                if callable(close_fn):
-                    _ = close_fn()
-                self._client = None
+            self._client.close()
             self._started = False
             return r[bool].ok(value=True)
 
@@ -388,8 +379,6 @@ class FlextOracleWmsUtilitiesClient:
             params: t.Api.WebParams | None = None,
             body: t.Api.RequestBody | None = None,
         ) -> p.Result[p.Api.HttpResponse]:
-            if self._client is None:
-                self._client = self._create_api_client()
             request_headers: t.MutableStrMapping = {}
             if headers is not None:
                 request_headers.update(headers)
